@@ -20,14 +20,14 @@ Proud of this: no
 Title: What AI is
 Duty: 1, 7, 15
 Evidence:
-- My trained classifier (Teachable Machine link, or the .zip you download) = 
+- My trained classifier (Teachable Machine link, or the .zip you download) = Application_Period_and_Choosing_the_Right_Learners_Draft 1.pdf
 - My Kestrel bot answering a question (screenshot) = 
 - The classifier getting it wrong (screenshot, no faces) = 
 - Kestrel bot test table, 10 questions (spreadsheet or PDF) = 
 Teams only: 'What AI is' draft and P1 table, with your classifier results
-What I did: 
-What I learned: 
-Proud of this: no
+What I did: I created my first Github repository
+What I learned: How to create a repository and upload files
+Proud of this: yes
 
 ## Reece Tinkler
 Title: Invention or innovation?
