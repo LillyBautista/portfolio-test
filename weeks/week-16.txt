@@ -1,0 +1,37 @@
+WEEK 16
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Risk assessment, governance, audit and explainability
+Duty: 14
+Evidence:
+- One AI decision explained in plain English (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Security risks and governance
+Duty: 14
+Evidence:
+- AI incident case file (document) [after Report 5 is marked] = 
+Teams only: Security section; fixes and re-test log
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Licences, copyright and AI-generated content
+Duty: 14
+Evidence:
+- Who owns the output: one tool's terms checked (document) [after Report 5 is marked] = 
+Teams only: Impact section; IP guide, part 1
+What I did: 
+What I learned: 
+Proud of this: no

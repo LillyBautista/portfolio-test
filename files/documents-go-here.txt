@@ -1,0 +1,3 @@
+Upload class evidence to this folder: documents, pictures, code or zip files.
+Short names, no spaces, for example week-03-business-case.docx
+Public: made-up and practice data only.

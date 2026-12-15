@@ -1,0 +1,10 @@
+CHALLENGES
+Change no to yes when you finish one, then commit.
+
+1 Make it yours = no
+2 Break it, then bring it back = no
+3 Read the code with Copilot = no
+4 Review a buddy's portfolio = no
+5 Try a new look on a test copy = no
+6 Add a section with a branch = no
+7 Get it ready for Demo Day = no

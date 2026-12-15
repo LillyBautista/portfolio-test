@@ -1,0 +1,38 @@
+WEEK 6
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Simplifying processes: mapping how a process works now
+Duty: 5
+Evidence:
+- Steps in an everyday process, with the wasted ones crossed out (picture or document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Ways to deploy AI: cloud AI services, APIs and AI code generation
+Duty: 2, 7
+Evidence:
+- Ten-line Python script with my notes (.py file, no keys) = 
+- Flow that summarises an email (screenshot using a made-up email) = 
+Teams only: Investigation table, part 2; Report 3 deployment section
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Process mapping: bottlenecks, hand-offs and failure points
+Duty: 4, 5
+Evidence:
+- Invoice chasing map, with three bottlenecks (picture or PDF) = 
+Teams only: Discovery notes and findings; your as-is map
+What I did: 
+What I learned: 
+Proud of this: no

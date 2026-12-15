@@ -1,0 +1,39 @@
+WEEK 2
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Keeping up with AI: trends, vendor developments, opportunities and risks
+Duty: 15
+Evidence:
+- One AI news story with its source and date (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Why data matters
+Duty: 15
+Evidence:
+- Practice dataset with the problems marked (.csv or spreadsheet) = 
+- Three sources I checked (document) = 
+Teams only: Data detective table; sector table
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: How organisations spot opportunities for automation
+Duty: 1, 13
+Evidence:
+- Automation opportunity grid (picture or document) = 
+- My top three project bank ideas, with scores (document) = 
+Teams only: P1 second draft; baseline data sheet
+What I did: 
+What I learned: 
+Proud of this: no

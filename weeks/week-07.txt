@@ -1,0 +1,37 @@
+WEEK 7
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Designing the improved workflow from what the discovery session found
+Duty: 5
+Evidence:
+- Before and after sketch of an everyday process (picture) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Matching the deployment approach to the process
+Duty: 5
+Evidence:
+- Decision tree used on three practice scenarios (picture or document) = 
+Teams only: Approach decision; technical flow of your own process
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Process transformation compared with the other types
+Duty: 5
+Evidence:
+- = 
+Teams only: P3 section; your to-be workflow; Report 2
+What I did: 
+What I learned: 
+Proud of this: no

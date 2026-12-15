@@ -1,0 +1,37 @@
+WEEK 12
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Testing and documenting a workflow
+Duty: 8
+Evidence:
+- One-page document for a practice flow (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Testing an AI-based system
+Duty: 8
+Evidence:
+- Build diary: what broke and what I did (document, no client details) = 
+Teams only: Test plan; test log; technical write-up
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Costs and benefits of the build
+Duty: 7, 8, 12, 13
+Evidence:
+- Instructions for testers (document, no names) = 
+Teams only: Variance table; test session plan
+What I did: 
+What I learned: 
+Proud of this: no

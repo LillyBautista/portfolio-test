@@ -1,0 +1,43 @@
+This is a finished week, to show how it looks. It does not appear on your website.
+
+WEEK 1
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: AI and automation at work: what AI is and how organisations use it to improve
+Duty: 1
+Evidence:
+- Three everyday jobs AI could help with, and one to keep human (document) = week-01-three-jobs.docx
+Teams only: 
+What I did: Listed ten jobs I used to do in the stock room and sorted them into automate, AI helps, or keep human.
+What I learned: Most of what I called "admin" was the same three steps repeated. The jobs that needed a person were the ones where somebody was upset.
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: My first chatbot, built on day one
+Duty: 1, 7, 15
+Evidence:
+- My trained classifier (Teachable Machine link, or the .zip you download) = https://teachablemachine.withgoogle.com/models/example/
+- My Kestrel bot answering a question (screenshot) = week-01-bot.png
+- The classifier getting it wrong (screenshot, no faces) = week-01-wrong-answer.png
+- Kestrel bot test table, 10 questions (spreadsheet or PDF) = week-01-bot-tests.xlsx
+Teams only: 'What AI is' draft and P1 table, with your classifier results
+What I did: Built a question-and-answer bot for Kestrel, a made-up heating company, and tested it with ten questions. Eight answers were right. It invented a Sunday opening time, so I added the real hours to its instructions and tested again.
+What I learned: A confident answer is not the same as a correct one. The bot was only as good as the information I gave it.
+Proud of this: yes
+
+## Reece Tinkler
+Title: What does a dull job really cost?
+Duty: 1, 13
+Evidence:
+- Stopwatch task: my time, errors and cost (spreadsheet) = week-01-stopwatch.xlsx
+- Automate, AI-assist or keep human (document) = week-01-keep-human.docx
+Teams only: P1 table and first draft; AI-use note
+What I did: Timed myself sorting 40 practice emails by hand: 38 minutes, with three mistakes.
+What I learned: I would have guessed 15 minutes. Without timing it I would have had no baseline to compare against.
+Proud of this: yes

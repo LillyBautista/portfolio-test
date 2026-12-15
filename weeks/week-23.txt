@@ -1,0 +1,37 @@
+WEEK 23
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Evidence check against the duties
+Duty: 
+Evidence:
+- = 
+Teams only: Evidence tracker against the duties and KSBs
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Feedback on marked Unit 15 work
+Duty: 
+Evidence:
+- = 
+Teams only: Resubmission plan; resubmissions
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Feedback on marked Unit 2 work
+Duty: 
+Evidence:
+- CV, public version (PDF, no address or phone number) = 
+Teams only: Resubmission plan; resubmissions
+What I did: 
+What I learned: 
+Proud of this: no

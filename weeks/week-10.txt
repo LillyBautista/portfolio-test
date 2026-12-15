@@ -1,0 +1,37 @@
+WEEK 10
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: What AI automations do: chatbots, summarisation and cloud platforms
+Duty: 7
+Evidence:
+- The same made-up text before and after an AI summary (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Choosing and justifying a tool
+Duty: 2, 3
+Evidence:
+- = 
+Teams only: Weighted matrix; hand-off note; Report 3
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Vendor choice, lock-in and who owns the data
+Duty: 3
+Evidence:
+- = 
+Teams only: Lock-in table and exit plan; recommendation; Report 3
+What I did: 
+What I learned: 
+Proud of this: no

@@ -1,0 +1,39 @@
+WEEK 3
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Finding automation opportunities and making a responsible business case
+Duty: 1
+Evidence:
+- Risks and controls for one practice automation (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: AI in the real world: types of application
+Duty: 1, 14
+Evidence:
+- Ten AI applications matched to their type (document) = 
+- My trend radar so far (picture, optional) = 
+Teams only: Data inventory; P2 notes
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Building a business case: costs, savings and risks
+Duty: 1, 13
+Evidence:
+- Practice business case (document) = 
+- Costs and savings calculator (spreadsheet) = 
+Teams only: Your chosen process, flowchart and baseline
+What I did: 
+What I learned: 
+Proud of this: no

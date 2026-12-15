@@ -1,0 +1,19 @@
+SETTINGS
+Type after the labels. Leave the labels as they are.
+Photo is optional. Put the picture in the images folder and type its file name, for example me.jpg
+
+Name: Your name
+Photo: 
+Headline: One line about what you do or want to do
+About: Two or three sentences about you: what you did before, and why you are learning AI.
+LinkedIn: 
+
+Jonathan section: Practitioner skills
+Jonathan about: What an AI and automation practitioner does at work, from spotting an opportunity to rolling it out.
+Jonathan official: Based on the duties in the Level 4 AI and Automation Practitioner standard (ST1512), at foundation level
+Lilly section: AI and intelligent systems
+Lilly about: How AI works, which tools to choose, and building, testing and improving an automation.
+Lilly official: Pearson Higher National Unit 15: Fundamentals of AI and Intelligent Systems
+Reece section: Digital transformation
+Reece about: Business cases, process maps, measuring value and bringing people along with a change.
+Reece official: Pearson Higher National Unit 2: Innovation and Digital Transformation

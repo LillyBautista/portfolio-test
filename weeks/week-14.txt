@@ -1,0 +1,37 @@
+WEEK 14
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Before and after: showing the value an automation adds
+Duty: 13
+Evidence:
+- Value chart from practice figures (picture or spreadsheet) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Modifying an AI system
+Duty: 12
+Evidence:
+- 90-second video of my automation (video link, made-up data only) = 
+Teams only: Change log; re-test results; Report 4
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Reporting value to managers
+Duty: 13
+Evidence:
+- Before and after chart from the stopwatch task (picture or spreadsheet) = 
+Teams only: Your own before and after figures; Report 4
+What I did: 
+What I learned: 
+Proud of this: no

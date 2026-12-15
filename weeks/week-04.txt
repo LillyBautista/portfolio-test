@@ -1,0 +1,38 @@
+WEEK 4
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Baselines and savings: time, quality and cost
+Duty: 13
+Evidence:
+- Baseline sums for a practice task (spreadsheet) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: AI trends, opportunities and risks
+Duty: 6, 15
+Evidence:
+- My first no-code flow, form to Teams (screenshot) = 
+- Configuration log (document) = 
+Teams only: Trends table; AI sections of Report 1
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Sustainability and funding
+Duty: 1, 13
+Evidence:
+- Pitch slides, with the company taken out (slides or PDF) [after Report 1 is marked] = 
+Teams only: Funding table; sustainability note; Report 1
+What I did: 
+What I learned: 
+Proud of this: no

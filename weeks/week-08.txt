@@ -1,0 +1,38 @@
+WEEK 8
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Evaluating AI tools and platforms
+Duty: 3
+Evidence:
+- Score card for one AI tool (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Comparing AI tools and techniques
+Duty: 2, 3
+Evidence:
+- Same task, four ways: the script I edited (.py file, no keys) = 
+- Tool tasting results (screenshots) [after Report 3 is marked] = 
+Teams only: Comparison table; four ways table
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Why digital transformation projects succeed or fail
+Duty: 3, 9, 11
+Evidence:
+- One project that worked and one that failed (document) [after Report 6 is marked] = 
+Teams only: Requirements list; pre-mortem; stakeholder map
+What I did: 
+What I learned: 
+Proud of this: no

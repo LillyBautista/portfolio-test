@@ -1,0 +1,38 @@
+WEEK 11
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Configuring a low-code tool: triggers, actions, conditions and connectors
+Duty: 6
+Evidence:
+- Trigger, condition and action plan for a practice flow (picture or document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: How an AI-based system is built
+Duty: 6, 7
+Evidence:
+- Kestrel inbox automated, with my new time (screenshot) = 
+- Build diary (document, no client details) = 
+Teams only: Architecture diagram; configuration log of your own build
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Measuring value: baselines, and before and after
+Duty: 6, 7, 12, 13
+Evidence:
+- Example feedback form (screenshot or PDF) = 
+Teams only: Measurement plan; configuration log
+What I did: 
+What I learned: 
+Proud of this: no

@@ -1,0 +1,280 @@
+[
+ {
+  "n": 1,
+  "week": 2,
+  "time": 20,
+  "title": "Make it yours",
+  "skill": "Editing a file and saving a change",
+  "why": "Every change on GitHub works the same way: open a file, edit it, save it with a short note. That save is called a **commit**. Learn it here and you can do everything else on this page.",
+  "need": [
+   "Your portfolio set up on GitHub",
+   "A head-and-shoulders photo, if you want one"
+  ],
+  "steps": [
+   "Open `settings.txt` with the button below. If you see the file but cannot type, press the pencil in the top right.",
+   {
+    "go": "settings",
+    "t": "Open settings.txt"
+   },
+   "Type your name after `Name:`. Leave the label and the colon as they are.",
+   "After `Headline:`, write one line about who you are becoming, such as \"Retail manager learning to automate the boring bits\".",
+   "After `About:`, write two or three sentences: what you did before, and why you are learning AI.",
+   "Press the green **Commit changes** button. In the box, change the message to say what you did, such as \"Add my name and introduction\". Press **Commit changes** again.",
+   "Adding a photo? Upload it to the images folder, then commit.",
+   {
+    "go": "photo",
+    "t": "Upload my photo"
+   },
+   "Go back to `settings.txt`, type the photo's file name after `Photo:`, such as `me.jpg`, and commit again.",
+   "Wait a few minutes, then refresh your website."
+  ],
+  "works": "Your own name and introduction are on your home page.",
+  "stuck": [
+   "**Nothing changed:** wait ten minutes, then hold Ctrl and press F5 to refresh fully.",
+   "**The circle shows your initials, not your photo:** the name in settings must match the file exactly, including capitals and the ending. `Me.JPG` and `me.jpg` are different.",
+   "**A line is missing from the page:** check that you did not delete a label or its colon."
+  ],
+  "show": "Open your repository, press **Commits**, and point to the message you wrote."
+ },
+ {
+  "n": 2,
+  "week": 3,
+  "time": 20,
+  "title": "Break it, then bring it back",
+  "skill": "Using version history to undo a mistake",
+  "why": "GitHub keeps every version of every file. Once you have rescued something yourself, you can stop worrying about breaking it.",
+  "need": [
+   "Week 1 filled in, with something written in Lilly's part"
+  ],
+  "steps": [
+   "Look at your \"AI and intelligent systems\" page. Check that week 1 is there.",
+   "Open the week 1 file.",
+   {
+    "go": "week1",
+    "t": "Open week-01.txt"
+   },
+   "Find the line `## Lilly Bautista Gutierrez`. Delete the two `##` signs and the space after them. Change nothing else.",
+   "Commit it with the message \"Break week 1 on purpose\".",
+   "Wait a few minutes and refresh your site. Week 1 has gone from that page, and Jonathan's week 1 may show the wrong words. The website uses `##` to tell where each teacher's part starts.",
+   "Now rescue it. Open the file's history. You will see every version, newest first.",
+   {
+    "go": "history1",
+    "t": "Open the history of week-01.txt"
+   },
+   "Find the version just **before** \"Break week 1 on purpose\". At the right of that row, press the icon that says **View code at this point** when you hover over it.",
+   "Press the **Copy raw file** icon (two small squares) to copy everything.",
+   "Open the week 1 file again to edit it. Click in the text, press Ctrl and A to select it all, then Ctrl and V to paste the old version over it.",
+   "Commit it with the message \"Restore week 1\"."
+  ],
+  "works": "Week 1 is back on the page, and your history shows both the break and the repair.",
+  "stuck": [
+   "**You cannot tell which version is right:** press a commit's message. Red lines were taken out and green lines were put in.",
+   "**It still looks wrong after the repair:** check that the first line of the file is `WEEK 1` and that there are three lines starting with `##`.",
+   "**You only see one version:** commit the break first, then open the history again."
+  ],
+  "show": "Open the history and explain which commit broke the page and which one fixed it."
+ },
+ {
+  "n": 3,
+  "week": 6,
+  "time": 30,
+  "title": "Read the code with Copilot",
+  "skill": "Understanding code before you change it",
+  "why": "This week you explain a Python script line by line. Your website is code too. You do not have to write it from scratch to understand it and change it safely.",
+  "need": [
+   "Your Copilot login"
+  ],
+  "steps": [
+   "Open `index.html`. This one file draws your whole website. It is long, and you are not meant to read it all.",
+   {
+    "go": "index",
+    "t": "Open index.html"
+   },
+   "Click inside the code, press Ctrl and F, and search for `function map()`. Copy from that line down to the line that is only `}`.",
+   "Paste it into Copilot with this question:",
+   {
+    "code": "Explain this code to someone who has never written any.\nGo line by line, in plain English.\nThen tell me which words I could change safely, and what would break if I changed the rest."
+   },
+   "Read the answer, then look at the dots on your home page. Can you match the explanation to what you see? Write down one thing Copilot explained badly or got wrong.",
+   "Back in `index.html`, search for `My 24 weeks, one dot at a time`.",
+   "Change only those words to a heading of your own, such as \"What I have learned so far\". Leave the `<h2>` before it and the `</h2>` after it alone.",
+   "Commit it with a message that says what you changed."
+  ],
+  "works": "Your new heading is above the dots on your home page, and everything else looks the same.",
+  "stuck": [
+   "**The page is blank or stuck on \"Loading\":** something outside the heading changed. Use what you learned in challenge 2 to restore the last version.",
+   "**Ctrl and F finds nothing:** click inside the code first, then search again.",
+   "**Copilot's answer is too hard:** ask it to \"explain again with an everyday comparison\"."
+  ],
+  "show": "Explain in your own words what the code for the dots does, and what Copilot got wrong."
+ },
+ {
+  "n": 4,
+  "week": 8,
+  "time": 30,
+  "title": "Review a buddy's portfolio",
+  "skill": "Giving and using feedback with Issues",
+  "why": "Teams use **Issues** to suggest improvements and keep track of them. You will write one for someone else and fix one on your own site.",
+  "need": [
+   "A partner from the course",
+   "The address of their portfolio on GitHub"
+  ],
+  "steps": [
+   "Spend five minutes on your partner's website. Look for one thing that works well and one thing that would make it better.",
+   "Open their repository on GitHub, press the **Issues** tab, then **New issue**.",
+   "Give it a short title that says what to do, such as \"Say what the bot is for in week 1\".",
+   "Write your feedback using this frame:",
+   {
+    "code": "What works well:\n\nWhat I would improve:\n\nWhy it would help someone visiting:"
+   },
+   "Read it again as if it was sent to you. Issues are public, so keep it kind and leave out private details. Press **Create**.",
+   "Now open the issue your partner wrote on yours.",
+   {
+    "go": "issues",
+    "t": "Open my Issues"
+   },
+   "Decide whether you agree. If you do, make the change. If you do not, reply to say why. Both are fine.",
+   "When you commit the change, put `Fixes #1` in the message, using your issue's own number. For example: \"Explain what the bot is for. Fixes #1\"."
+  ],
+  "works": "The issue closes by itself when you commit, and it shows the commit that fixed it.",
+  "stuck": [
+   "**There is no Issues tab:** the owner opens **Settings** and ticks **Issues** under Features.",
+   "**The issue stayed open:** check that you typed `Fixes`, a space, then `#` and the number together. You can also press **Close issue** yourself.",
+   "**You cannot think of an improvement:** ask \"What would an employer still want to know?\""
+  ],
+  "show": "Show the issue you wrote and the one you closed."
+ },
+ {
+  "n": 5,
+  "week": 15,
+  "time": 40,
+  "title": "Try a new look on a test copy",
+  "skill": "Testing a change away from the live site",
+  "why": "Last week you learned change control: keep a version, change one thing, re-test. Here you do the same with your website. Your real site stays safe the whole time.",
+  "need": [
+   "Challenge 3 finished, so you have seen inside `index.html`"
+  ],
+  "steps": [
+   "Open `index.html` and press the **Copy raw file** icon (two small squares, top right).",
+   {
+    "go": "view",
+    "t": "View index.html"
+   },
+   "Create a new file called `test.html`.",
+   {
+    "go": "test",
+    "t": "Create test.html"
+   },
+   "Paste everything in and commit it with the message \"Add a test copy\". You now have two websites that share the same content.",
+   "After a few minutes, add `test.html` to the end of your website's address to see the copy.",
+   {
+    "go": "seetest",
+    "t": "See my test copy"
+   },
+   "Open `test.html` to edit it. Use Ctrl and F to find one of these, and change only the part described:",
+   {
+    "list": [
+     "`--fill:#c1002c` is the main colour. Change the six characters after `#`.",
+     "`--accent:light-dark(#b00028` is the colour of links and small headings. Change its six characters too, so it matches the main colour.",
+     "`--tint:light-dark(#f1edea` is the pale background behind some sections. Change the six characters after the `#`.",
+     "`.who h1{font-size:clamp(38px,6vw,76px)}` is the size of your name. Change `76px` to a smaller or larger number."
+    ]
+   },
+   "Change one thing, commit it, then look at the test copy. Only then change the next thing.",
+   "Check that white writing is still easy to read on your new colour. Type both colours into a contrast checker and aim for 4.5 or more.",
+   {
+    "url": "https://webaim.org/resources/contrastchecker/",
+    "t": "Open a contrast checker"
+   },
+   "Look at both versions side by side, on a computer and on a phone. Ask one other person which they prefer, and why.",
+   "Decide. Keeping it? Make the same change in `index.html`. Not keeping it? That is a good result too: you found out without risking anything. Leave the logos and the top bar as they are either way.",
+   "Tidy up: open `test.html`, press the **...** menu in the top right, choose **Delete file**, and commit."
+  ],
+  "works": "You can say what you changed, what you tested, and why you kept it or dropped it.",
+  "stuck": [
+   "**The test page says it cannot be found:** wait ten minutes and check that the file is called exactly `test.html`.",
+   "**The test copy is blank:** some of the code was missed. Copy the whole of `index.html` again.",
+   "**A colour does nothing:** it needs `#` and then exactly six characters, using 0 to 9 and a to f."
+  ],
+  "show": "Show both versions and give your reason for the choice you made."
+ },
+ {
+  "n": 6,
+  "week": 20,
+  "time": 45,
+  "title": "Add a section with a branch",
+  "skill": "Branches and pull requests",
+  "why": "A **branch** is a separate line of work. A **pull request** shows exactly what would change before it joins the real site. This is how software teams work every day.",
+  "need": [
+   "Challenge 5 finished",
+   "Three things you can now do, each with evidence on your site"
+  ],
+  "steps": [
+   "Open your repository. Above the list of files, press the button that says **main**.",
+   {
+    "go": "repo",
+    "t": "Open my repository"
+   },
+   "Type `add-skills` in the box, then choose **Create branch add-skills from main**. The button now says **add-skills**.",
+   "Staying on that branch, open `index.html` and press the pencil. Search for `MY OWN SECTION STARTS HERE`.",
+   "Make a new line under it and paste this in:",
+   {
+    "code": "<section class=\"s\"><div class=\"w\"><h2>Skills I can show</h2><ul>\n<li>Built and tested a chatbot (week 1)</li>\n<li>Mapped a process and found where it waits (week 6)</li>\n<li>Write your own here</li>\n</ul></div></section>"
+   },
+   "Change the three lines to your own skills. Start each one with what you did: built, tested, mapped, explained.",
+   "Press **Commit changes**. Check that it says it will commit to the `add-skills` branch, then confirm. Your live site has not changed.",
+   "Press the **Pull requests** tab, then **New pull request**. Set **base** to `main` and **compare** to `add-skills`.",
+   {
+    "go": "pulls",
+    "t": "Open Pull requests"
+   },
+   "Read the comparison. Only your new green lines should be there. Any red lines mean something was removed by mistake.",
+   "Press **Create pull request**, write one sentence about what it adds, and press **Create pull request** again.",
+   "Ask your buddy or a teacher to look at it. When you are happy, press **Merge pull request**, then **Confirm merge**.",
+   "Press **Delete branch**. Its work is done."
+  ],
+  "works": "After a few minutes, your new section is on your home page, between your proud work and your three classes.",
+  "stuck": [
+   "**The new section is already on the live site:** you committed to `main` instead of the branch. It still works, so try the branch again with your next change.",
+   "**There is nothing to compare:** check that **compare** says `add-skills` and that you committed there.",
+   "**The page looks broken after merging:** open the merged pull request and press **Revert**."
+  ],
+  "show": "Open the finished pull request and explain what the green lines do."
+ },
+ {
+  "n": 7,
+  "week": 23,
+  "time": 40,
+  "title": "Get it ready for Demo Day",
+  "skill": "Presenting your work to employers",
+  "why": "Employers may look for less than a minute. Make sure that minute counts.",
+  "need": [
+   "Your portfolio with at least three pieces marked as proud of"
+  ],
+  "steps": [
+   "Choose your best three to five pieces. Open the update page to check what is on your home page now.",
+   {
+    "url": "#update",
+    "t": "Open the update page"
+   },
+   "Read each one aloud. Does it say what you did, what happened, and what you learned? Cut anything you would not say in an interview.",
+   "Click every piece of evidence and every link. Fix any that do not open.",
+   "Check every page for company names, customer details and other people's names.",
+   "Help people find your site from GitHub. Open your repository, press the gear next to **About**, tick **Use your GitHub Pages website**, and write a one-line description. Save it.",
+   {
+    "go": "repo",
+    "t": "Open my repository"
+   },
+   "Open your GitHub profile, press **Customize your pins**, and tick your portfolio so it shows first.",
+   "Ask someone who has never seen your site to look for 30 seconds. Close it, then ask: \"What do I do, and what was my best piece?\"",
+   "If their answer is not the one you wanted, change your headline or the pieces you chose, and try with someone else.",
+   "Put the address on your CV and LinkedIn."
+  ],
+  "works": "A stranger can say what you do and name one thing you made, after 30 seconds.",
+  "stuck": [
+   "**You cannot tick the website box:** open **Settings**, then **Pages**, and check that your site is published.",
+   "**You cannot choose your best piece:** pick the one where something went wrong and you fixed it. It makes the best story."
+  ],
+  "show": "Give a two-minute tour of your portfolio, as you would on Demo Day."
+ }
+]

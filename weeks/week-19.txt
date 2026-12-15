@@ -1,0 +1,37 @@
+WEEK 19
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: Change management: engagement, upskilling and communication
+Duty: 11
+Evidence:
+- A message telling staff about a change (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: Unit 15 Merit and Distinction support (check this week's use)
+Duty: 10, 12, 14
+Evidence:
+- Microsoft Learn profile (link, optional) = 
+Teams only: Go-live checklist; walkthrough script
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Getting staff on board with a change
+Duty: 11
+Evidence:
+- = 
+Teams only: ADKAR table; adoption and communication plans
+What I did: 
+What I learned: 
+Proud of this: no

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>AI Career Launchpad portfolio</title>
+<meta name="claude:search" content="A learner portfolio website for a 24-week AI course: featured work, a grid of weeks, a section for each of three teachers' classes, and an update page that opens the right week's text file on GitHub. College logo and red and taupe colours, with the weeks drawn as dots.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="design/icon.png">
+<!--
+  HOW THIS PAGE WORKS
+  1. settings.txt holds your name, your photo and your introduction.
+  2. weeks/week-01.txt to week-24.txt hold what you write each week.
+  3. This file reads them all and turns them into the website.
+  4. files/ holds the documents you share as evidence.
+  5. design/ holds the logos, the lettering and the PDF reader (PDF.js by Mozilla).
+  You never need to change this file to add work. When you are ready to, see the Challenges page.
+-->
+<style>
+/* Barnsley College red and taupe. --fill is the big colour */
+@font-face{font-family:Asap;src:url(design/asap.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--fill:#c1002c;--accent:light-dark(#b00028,#ff94a6);
+ --bg:light-dark(#fff,#1c1816);--ink:light-dark(#2b2522,#f6f1ed);--soft:light-dark(#665a53,#c4b8b0);--rule:light-dark(#ddd5cf,#463d38);--card:light-dark(#fff,#282220);--tint:light-dark(#f1edea,#2a2421);
+ --taupe:#73655d;--dark:#2f2825}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Asap,"Segoe UI",Arial,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+.w{max-width:1200px;margin:auto;padding-inline:24px}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(42px,7vw,84px);font-weight:700;letter-spacing:-.025em}h2{font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.015em}h3{font-size:23px;font-weight:650}
+p{margin:0;max-width:64ch}a{color:var(--accent)}.soft{color:var(--soft)}.small{font-size:16px}
+/* each class has a solid colour (--s) and a text colour (--c) */
+.jon{--s:var(--taupe);--c:light-dark(#665a53,#d3c5bc)}.lil{--s:var(--fill);--c:var(--accent)}.ree{--s:light-dark(#2f2825,#efe6e0);--c:light-dark(#2f2825,#efe6e0);--on:light-dark(#fff,#2f2825)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:24px;background:var(--fill);color:#fff;font-weight:650;text-decoration:none;font-size:17px}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--soft)}
+.e1{fill:var(--e1,var(--taupe))}.e2{fill:var(--e2,var(--fill))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header .w{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:14px}
+.logos{display:flex;align-items:center;gap:16px;margin-right:auto}.logos img{width:160px;height:auto;display:block;background:#fff;border-radius:8px}.logos img{box-shadow:0 0 0 6px #fff}
+.lp{display:flex;align-items:center;gap:9px;padding-left:16px;border-left:2px solid var(--fill);font-weight:700;font-size:19px;line-height:1.05;color:light-dark(#73655d,#d3c5bc);text-decoration:none;min-height:46px}.lp svg{width:60px;height:48px;--e1:light-dark(#73655d,#c4b8b0);--e2:light-dark(var(--fill),var(--accent))}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{color:var(--soft);text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:17px;border-block:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-bottom-color:var(--fill)}
+#sample{background:var(--tint);font-size:15px}#sample .w{padding-block:7px}
+@media(max-width:640px){.logos{gap:10px}.logos img{width:128px}.lp{padding-left:10px;font-size:17px}.lp svg{width:48px;height:40px}nav{gap:0 18px}nav a{font-size:16px}}
+
+.hero{background:var(--s,var(--fill));color:var(--on,#fff);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:clamp(36px,5vw,64px)}
+.hero .tx{display:grid;gap:18px;justify-items:start}.who{display:flex;align-items:center;gap:clamp(16px,2.2vw,28px)}
+.face{flex:none;width:clamp(92px,12vw,156px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.2);display:grid;place-items:center;text-align:center;font-size:clamp(30px,4.4vw,56px);font-weight:700;line-height:1.1;overflow:hidden}.face img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}.face.ask{font-size:17px;border-style:dashed;padding:8px}
+.who h1{font-size:clamp(38px,6vw,76px)}
+.lead{font-size:clamp(21px,2.3vw,27px);line-height:1.3;font-weight:550}
+.hero svg{width:100%;height:auto;aspect-ratio:843/667;--e1:color-mix(in srgb,var(--on,#fff) 42%,transparent);--e2:var(--on,#fff)}
+.hero .btn{background:var(--on,#fff);color:var(--s,var(--fill))}
+.hero.sub .w{grid-template-columns:minmax(0,1fr) 270px;padding-block:34px}.hero.sub .w{min-height:350px}@media(max-width:760px){.hero.sub .w{min-height:430px}}.hero.sub h1{font-size:clamp(36px,5vw,60px)}.hero.sub svg{width:100%}
+@media(max-width:760px){.hero .w,.hero.sub .w{grid-template-columns:1fr}.hero svg{display:none}}
+.s{padding-block:clamp(44px,6vw,76px)}.s h2{margin-bottom:26px}.s.t{background:var(--tint)}
+
+/* the 24 weeks, drawn as the dots in the college logo */
+.map{display:grid;gap:14px}.row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:center}.row>a{font-weight:650;font-size:18px;color:var(--c);text-decoration:none}
+.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px}
+.cells>*{aspect-ratio:1;display:grid;place-items:center;font-size:14px;font-weight:650;text-decoration:none;background:light-dark(#ddd5cf,#463d38);color:var(--soft);border-radius:50% 46% 52% 48%/48% 52% 46% 52%}
+.cells>:nth-child(3n){border-radius:46% 54% 44% 52%/54% 46% 54% 46%}.cells>:nth-child(4n+1){border-radius:54% 44% 52% 46%/46% 52% 50% 54%}
+.cells>a{background:var(--s);color:var(--on,#fff);transition:transform .15s}.cells>a:hover{transform:scale(1.14)}
+@media(max-width:860px){.row{grid-template-columns:1fr;gap:8px;margin-bottom:8px}.cells{grid-template-columns:repeat(8,minmax(0,1fr));max-width:420px}}
+
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.card{grid-column:span 2;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--rule)}.card:first-child{grid-column:1/-1}
+.card a{text-decoration:none;color:inherit;display:flex;flex-direction:column;height:100%}.card:first-child a{display:grid;grid-template-columns:1.25fr 1fr}.card.plain:first-child a{grid-template-columns:1fr}
+.card:nth-child(2):last-child{grid-column:1/-1}.card:nth-child(2):nth-last-child(2),.card:nth-child(3):last-child{grid-column:span 3}
+.card:nth-child(2):nth-last-child(4),.card:nth-child(2):nth-last-child(4)~.card,.card:nth-child(5):nth-last-child(2),.card:nth-child(6):last-child{grid-column:span 3}.card .tx{padding:26px 28px 30px;display:grid;gap:12px;align-content:center}.card:first-child h3{font-size:clamp(26px,3vw,36px)}
+.pic{display:block;width:100%;height:270px;object-fit:cover;object-position:top}.card:first-child .pic{height:100%;min-height:340px}
+.tag{font-size:16px;font-weight:650;color:var(--c)}
+.plain{background:var(--s);color:var(--on,#fff);box-shadow:none}.plain .tag{color:inherit}.plain .soft{color:inherit}.plain q{font-size:clamp(23px,2.4vw,30px);line-height:1.25;font-weight:600;quotes:none}.plain .tx{align-content:stretch;grid-template-rows:auto auto 1fr;height:100%}.plain q{align-self:end;padding-top:18px}
+@media(max-width:760px){.grid>.card.card{grid-column:1/-1}.card.card a{display:flex}.card.card .pic{height:auto;min-height:0}}
+
+.e3{fill:none;stroke:var(--e3,#fff);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.e3f{fill:var(--e3,#fff);stroke:none}.hero .mark{--e3:var(--s)}
+.three .mark{width:min(100%,230px);height:auto;aspect-ratio:843/667;--e1:color-mix(in srgb,var(--on,#fff) 42%,transparent);--e2:var(--on,#fff);--e3:var(--s)}
+.mh{display:flex;align-items:center;gap:18px}.mh .mark{flex:none;width:112px;height:89px;--e1:light-dark(#b5a89f,#6b5f58);--e2:var(--s);--e3:var(--on,#fff)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.three a{background:var(--s);color:var(--on,#fff);text-decoration:none;padding:clamp(28px,3.4vw,48px);display:grid;gap:14px;align-content:start}.three h3{font-size:clamp(26px,2.7vw,34px)}.three .off{font-size:16px;line-height:1.4;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 40%,transparent)}.three a{grid-template-rows:auto auto auto auto 1fr}.three b{font-weight:650;font-size:17px;align-self:end}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+
+.entry{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,1.05fr);gap:14px 36px;padding-block:44px;border-top:1px solid var(--rule);scroll-margin-top:8px}.entry:first-child{border:0;padding-top:0}.entry:last-child{padding-bottom:0}
+.wk{width:88px;height:84px;display:grid;place-content:center;text-align:center;background:var(--s);color:var(--on,#fff);border-radius:50% 46% 52% 48%/48% 52% 46% 52%;font-size:14px;line-height:1.1;font-weight:600}.wk b{display:block;font-size:30px;line-height:1}
+.entry .b{display:grid;gap:16px;align-content:start}.entry.nopic .b{grid-column:2/-1}.entry h3{font-size:clamp(25px,2.6vw,32px)}.entry h4{margin:0 0 2px;font-size:16px;color:var(--c);font-weight:650}
+figure{margin:0}.open{display:block;border-radius:14px}figure img{width:100%;max-height:480px;object-fit:contain;object-position:left top;border-radius:14px;display:block}figcaption{font-size:16px;color:var(--soft);margin-top:8px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:8px}.files.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.file{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--rule);color:var(--ink);text-decoration:none}.file:hover{box-shadow:0 0 0 2px var(--s)}.file b{display:block;font-weight:600;font-size:17px;line-height:1.25}.file small{color:var(--soft);font-size:15px}
+.doc{flex:none;width:42px;height:52px}.doc path{fill:var(--s)}.doc .fold{fill:var(--on,#fff);opacity:.45}.doc text{fill:var(--on,#fff);font:700 13px Asap,Arial,sans-serif}
+dialog{border:0;padding:0;border-radius:18px;width:min(860px,calc(100vw - 32px));max-height:88vh;background:var(--card);color:var(--ink);overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(30,22,18,.7)}
+dialog.big{width:min(1100px,calc(100vw - 24px));height:92vh;max-height:92vh}
+.vh{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 24px;border-bottom:3px solid var(--fill)}.vh h2{font-size:23px;margin-right:auto;letter-spacing:0}.vt{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.vh button{font:inherit;font-size:16px;font-weight:650;min-height:44px;padding:4px 18px;border:0;border-radius:22px;background:var(--fill);color:#fff;cursor:pointer}.vh .out{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--soft)}
+.zoom{display:flex;border-radius:22px;box-shadow:inset 0 0 0 2px var(--soft)}.vh .zoom button{background:none;color:var(--ink);padding:4px 14px;min-width:46px}#zo,#zi{font-size:22px}#zf{min-width:72px}.vh [hidden]{display:none}@media(max-width:520px){.vh{padding:12px 16px}.vt{gap:6px;flex-wrap:nowrap}.vh button{padding:4px 12px;font-size:15px}.vh .zoom button{padding:4px 8px;min-width:40px}#zf{min-width:56px}}
+#vm{margin:0;padding:8px 24px;font-size:15px;color:var(--soft)}#vm:empty{display:none}
+#vb.pages{background:light-dark(#d9d1cb,#141110);padding:18px;display:block;flex:1}.page{position:relative;margin:0 auto 18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}.page canvas{width:100%;height:100%;display:block}#vb.pages>img{margin:auto;max-width:none;border-radius:0}
+#vb{padding:26px;overflow:auto;display:grid;gap:14px}#vb:not(.pages) img{width:100%;border-radius:10px;display:block}#vb h3{margin-top:8px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.picks{width:100%;max-width:680px}.picks ul{list-style:none;margin:8px 0 0;padding:0}.picks li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--rule)}.picks li span a{font-weight:600}.picks small{display:block;color:var(--soft);font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:44px}.how>div{display:grid;gap:10px;align-content:start;justify-items:start}@media(max-width:860px){.how{grid-template-columns:1fr;gap:24px}}
+.task{border-top:1px solid var(--rule);scroll-margin-top:8px}.task:last-child{border-bottom:1px solid var(--rule)}.task summary{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:22px;align-items:center;padding-block:22px;cursor:pointer;list-style:none}.task summary::-webkit-details-marker{display:none}
+.task h2{font-size:clamp(23px,2.6vw,30px);margin:0 0 4px!important}.th span{color:var(--soft)}.when{text-align:right;font-weight:650}.when small{display:block;font-weight:400;color:var(--soft);font-size:15px}.when::after{content:"Open";display:block;color:var(--accent);font-size:16px}.task[open] .when::after{content:"Close"}
+.tb{padding:6px 0 44px 110px;display:grid;gap:14px;max-width:900px}.tb h3{margin-top:14px}.tb ul{margin:0;padding-left:22px}.tb ul li{margin-block:6px}.tb ol{margin:0;padding:0;list-style:none;counter-reset:q}.tb ol>li{counter-increment:q;position:relative;padding:0 0 20px 46px;display:grid;gap:12px;justify-items:start}.tb ol>li::before{content:counter(q);position:absolute;left:0;top:0;width:30px;height:29px;border-radius:50% 46% 52% 48%/48% 52% 46% 52%;background:var(--taupe);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+code{background:var(--tint);padding:2px 6px;border-radius:5px;font:.88em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.copy{width:100%;display:grid;gap:8px;justify-items:start}.ok3{background:var(--tint);border-radius:14px;padding:18px 22px;display:grid;gap:6px;margin-top:8px}.ok3 h3{margin:0}.ok3 code{background:var(--card)}button.btn{font-family:inherit;border:0;cursor:pointer}
+@media(max-width:700px){.task summary{grid-template-columns:64px minmax(0,1fr);gap:4px 16px}.task .wk{width:60px;height:58px}.when{grid-column:2;text-align:left}.when small{display:inline;margin-left:8px}.tb{padding-left:0}}
+.n{font-size:16px;font-weight:600}
+.todo ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.todo li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px}.todo b{display:block;margin:0;font-size:17px;line-height:1.25;font-weight:600}.todo small{display:block;font-size:15px;line-height:1.35;opacity:.85}.todo .wait{font-weight:700;opacity:1}
+.box{width:22px;height:22px;border:2px solid currentColor;border-radius:50% 46% 52% 48%/48% 52% 46% 52%;display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}.teams{margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:15px;line-height:1.4}.teams b{font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pw{display:grid;grid-template-columns:100px repeat(3,minmax(0,1fr));gap:28px;padding-block:32px;border-top:1px solid var(--rule);scroll-margin-top:8px}.pw:first-child{border:0;padding-top:0}.pw h3{color:var(--c);margin-bottom:12px}.pw .box{color:var(--c)}@media(max-width:860px){.pw{grid-template-columns:1fr}}
+.miss{padding:14px 16px;background:var(--tint);border-radius:8px;font-size:16px}
+@media(max-width:860px){.entry{grid-template-columns:1fr}.entry.nopic .b{grid-column:auto}}
+
+.steps{padding:0;margin:0;list-style:none;counter-reset:s}.steps>li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding-block:30px;border-top:1px solid var(--rule)}.steps>li:first-child{border:0;padding-top:0}
+.steps>li::before{content:counter(s);width:54px;height:52px;border-radius:50% 46% 52% 48%/48% 52% 46% 52%;background:var(--fill);color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px}.steps>li:nth-child(even)::before{background:var(--taupe)}
+.steps>li>div{display:grid;gap:14px;justify-items:start}@media(max-width:600px){.steps>li{grid-template-columns:1fr;gap:12px}}
+select{font:inherit;min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--card);color:var(--ink);max-width:100%}
+.setts{display:grid;gap:20px}.acts{display:flex;flex-wrap:wrap;gap:12px}label{font-weight:650}.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;width:100%}.ideas>div{background:var(--s);color:var(--on,#fff);border-radius:14px;padding:18px 20px;font-size:16px}.ideas h3{margin-bottom:4px}.ideas .small{line-height:1.3;margin-bottom:16px;opacity:.9}
+.chk{margin:0;padding-left:22px}.chk li{margin-block:5px}pre{margin:0;background:var(--tint);padding:20px;border-radius:14px;font:15px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;width:100%}
+footer{background:var(--bg);color:var(--soft);font-size:16px}footer .w{padding-block:26px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}footer svg{width:76px;height:60px;--e1:light-dark(#73655d,#c4b8b0);--e2:light-dark(var(--fill),var(--accent))}.fl{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 24px}footer a{min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="emblem" viewBox="0 0 843 667"><path class="e1" fill-rule="evenodd" d="M566.1 632.2C551.8 628.2 543.5 623.8 536.0 616.3C526.0 606.2 521.8 596.2 521.8 581.8C521.8 573.8 521.8 573.7 523.5 569.2C529.4 554.1 547.9 538.3 565.8 533.3C595.4 524.9 624.0 545.0 628.0 577.2C630.3 594.9 623.0 612.4 609.6 621.5C597.0 629.9 576.2 635.1 566.1 632.2zM403.2 615.2C400.3 614.8 395.5 612.9 392.5 610.9C389.6 609.1 379.5 599.8 379.5 599.0C379.5 598.8 385.9 595.3 393.6 591.2C418.5 578.2 448.3 561.9 462.9 553.2C466.3 551.2 469.3 549.5 469.5 549.5C470.9 549.5 472.1 559.0 471.5 564.5C470.3 574.1 463.1 589.2 454.1 600.8C447.7 609.1 445.8 610.2 435.6 611.5C431.6 612.1 423.9 613.2 418.5 614.0C409.3 615.4 406.7 615.6 403.2 615.2zM260.0 587.5C251.8 584.6 241.4 576.3 238.9 570.6C235.1 562.1 239.5 543.8 248.2 532.5C260.9 516.1 285.7 511.8 307.9 522.3C316.8 526.6 326.4 534.6 331.9 542.5C334.8 546.6 339.5 554.6 340.7 557.6L341.5 559.5L338.1 561.2C328.3 566.1 287.7 580.9 268.4 586.6L262.6 588.4L260.0 587.5zM212.8 563.6C202.7 560.1 171.0 529.6 167.2 519.8C165.2 514.4 169.6 513.5 179.5 517.5C197.0 524.4 212.4 538.0 216.8 550.4C218.3 554.6 218.5 562.4 217.2 563.7C216.2 564.7 215.9 564.7 212.8 563.6zM370.5 545.8C370.5 545.4 371.0 543.6 371.7 541.8C375.0 532.7 381.6 526.3 390.8 523.5C397.4 521.5 421.3 520.9 418.7 522.9C417.5 523.8 373.1 545.8 371.6 546.2C370.8 546.5 370.5 546.4 370.5 545.8zM537.0 506.7C537.0 506.4 539.2 504.7 541.9 502.8C589.3 468.5 590.2 467.9 590.4 469.3C590.6 471.1 587.3 477.8 584.1 482.0C577.8 490.2 568.0 497.1 555.6 502.0C548.2 504.9 537.0 507.7 537.0 506.7zM270.8 505.5C263.2 503.5 252.8 498.2 246.7 493.1C232.9 481.7 228.1 460.2 234.2 436.5C236.6 427.6 244.5 416.7 252.8 411.2C264.9 403.0 280.3 400.9 294.4 405.6C310.7 411.0 326.4 428.0 331.8 446.2C333.7 452.6 333.8 463.2 332.1 469.2C328.6 481.4 319.4 491.1 304.8 498.2C289.2 505.8 279.6 507.9 270.8 505.5zM390.2 504.0C371.8 499.2 353.2 475.8 352.1 456.2C351.3 440.2 366.8 411.5 378.8 407.0C387.5 403.8 406.3 404.5 418.7 408.7C437.1 414.9 452.9 430.5 457.0 446.7C458.7 453.5 458.2 467.5 456.0 473.9C451.2 487.7 432.4 501.2 414.0 504.2C407.1 505.3 394.8 505.2 390.2 504.0zM155.9 500.6C147.4 497.7 142.0 491.8 135.0 477.2C122.8 452.0 114.3 417.7 118.9 411.6C124.0 404.7 146.4 402.7 162.6 407.8C189.7 416.3 207.2 445.4 200.2 470.0C196.3 483.4 184.9 495.4 171.5 500.1C167.4 501.6 159.6 501.8 155.9 500.6zM622.2 499.6C613.4 493.2 610.1 481.3 610.9 459.1L611.1 451.5L623.7 441.1C630.6 435.3 641.2 426.4 647.2 421.3L658.2 412.0L660.8 412.2C667.4 412.9 672.4 416.0 673.5 420.1C675.2 426.4 668.6 440.9 651.9 467.7C638.2 489.6 631.5 498.5 627.3 500.3C624.9 501.3 624.4 501.2 622.2 499.6zM487.8 479.9C480.9 460.4 484.3 444.1 498.6 429.2C509.9 417.4 523.3 411.7 540.8 411.2C557.2 410.6 567.2 413.7 575.0 421.8L577.2 424.1L575.2 425.8C570.2 430.2 539.1 451.7 519.3 464.6C508.1 471.9 490.5 483.0 489.7 483.3C489.4 483.5 488.6 482.0 487.8 479.9zM514.9 391.0C498.0 388.3 484.7 376.9 479.2 360.5C477.1 354.3 477.1 336.0 479.1 328.5C483.4 312.6 492.7 300.5 505.4 294.0C518.1 287.7 539.0 289.6 553.0 298.4C563.0 304.8 569.5 311.8 574.5 321.8C587.9 348.8 576.3 374.2 544.6 386.7C535.4 390.4 522.6 392.2 514.9 391.0zM391.8 387.0C371.7 383.8 356.1 367.8 351.4 345.8C350.4 340.7 350.6 326.6 351.9 321.1C355.6 304.8 367.2 292.4 384.0 286.7C388.4 285.2 400.5 285.4 405.5 287.1C419.8 291.8 435.8 308.7 441.0 324.5C444.2 334.3 443.1 350.1 438.5 359.9C431.8 374.3 421.2 383.8 408.9 386.5C405.3 387.3 395.5 387.6 391.8 387.0zM125.6 386.5C121.2 385.8 117.4 384.2 114.5 381.9L111.9 379.9L110.6 381.1L109.3 382.2L110.3 380.8C111.4 379.1 111.5 378.7 110.6 371.8C109.0 358.9 114.4 312.7 119.2 298.6C121.1 292.9 123.1 290.6 127.0 289.3C140.3 284.9 163.9 293.2 177.0 306.8C187.0 317.2 190.9 327.5 190.4 342.0C189.5 365.4 175.5 380.9 150.9 385.8C145.9 386.7 130.2 387.2 125.6 386.5zM626.2 380.7C617.0 374.4 612.7 369.7 608.6 361.6L606.2 356.8L606.1 347.3C605.9 338.1 606.0 337.7 607.3 333.6C611.8 319.8 630.6 299.3 644.2 293.2C650.6 290.4 654.1 289.8 663.0 289.8C672.5 289.8 675.9 290.5 683.8 294.2C694.1 299.1 698.4 303.4 700.7 311.0C702.1 315.6 701.8 317.5 699.3 320.8C694.7 326.9 641.7 375.1 632.2 381.9C630.1 383.4 630.1 383.4 626.2 380.7zM251.2 275.9C236.8 273.9 225.7 266.9 219.7 256.3C215.7 249.0 214.8 244.9 214.8 234.0C214.8 223.4 215.3 219.8 218.0 211.9C227.4 184.1 253.4 169.5 278.5 178.0C294.7 183.5 310.4 200.0 314.8 216.0C316.3 221.3 316.1 235.0 314.6 240.0C308.9 258.0 290.7 273.2 271.6 276.0C267.6 276.6 255.4 276.5 251.2 275.9zM513.0 272.3C495.9 268.4 478.0 254.6 470.8 239.8C463.8 225.3 467.9 211.9 484.1 196.2C491.7 188.9 499.9 184.4 510.6 181.6C531.5 176.1 562.2 182.2 570.0 193.3C574.1 199.3 575.4 222.3 572.3 234.1C567.5 252.5 553.9 266.2 535.4 271.3C529.5 272.9 518.2 273.4 513.0 272.3zM379.5 265.3C362.2 258.6 345.6 241.1 341.6 225.5C334.2 196.7 355.4 170.9 387.6 169.6C409.4 168.8 432.8 180.5 440.5 196.2C446.2 207.9 446.2 224.1 440.5 235.5C433.6 249.2 419.1 261.0 405.0 264.5C399.5 265.9 382.4 266.4 379.5 265.3zM136.7 260.5C131.8 259.0 132.3 253.6 138.8 237.0C148.8 211.8 162.9 186.8 168.4 184.5C173.3 182.5 184.8 193.8 188.1 203.8C196.5 229.1 179.6 253.1 148.5 260.0C144.0 261.0 139.3 261.2 136.7 260.5zM623.8 258.8C613.6 255.1 602.0 243.3 597.1 231.7C588.6 211.8 592.7 186.1 606.6 171.2C615.6 161.7 624.0 158.3 637.5 158.6C646.8 158.8 650.2 160.2 655.9 166.2C663.7 174.4 679.7 201.6 685.3 216.1C688.4 224.0 688.6 233.4 685.8 238.2C678.5 250.7 638.2 264.1 623.8 258.8zM267.5 158.7C255.8 157.5 247.4 154.7 238.9 148.9C228.0 141.6 219.7 128.8 221.5 122.1C223.5 114.5 239.2 99.5 259.0 86.4C267.3 80.8 293.5 65.0 294.4 65.0C295.2 65.0 311.7 82.1 314.4 85.8C322.2 96.2 325.5 111.3 323.5 126.3C320.9 145.0 305.1 155.9 276.8 158.5C273.7 158.8 270.8 159.0 270.2 158.9C269.7 158.9 268.5 158.8 267.5 158.7zM517.1 156.8C504.9 154.1 492.4 147.0 486.8 139.7C474.6 123.8 474.3 91.8 486.1 76.2C494.5 65.2 502.5 61.0 511.8 62.5C525.3 64.6 565.6 84.9 572.8 93.2C583.7 105.6 582.2 127.8 569.7 140.8C561.3 149.4 550.5 155.2 539.9 156.7C530.1 158.1 523.5 158.1 517.1 156.8zM384.5 139.5C375.7 138.4 368.1 134.5 360.6 127.3C351.0 118.1 347.0 108.1 345.8 90.0C344.4 70.3 354.1 50.6 367.4 45.9C378.7 42.0 403.2 43.1 414.6 48.0C423.6 51.8 437.7 67.5 444.0 80.7C448.0 88.9 448.7 102.2 445.7 111.1C441.2 124.1 428.2 134.9 412.5 138.8C408.7 139.7 389.8 140.2 384.5 139.5z"/><path class="e2" fill-rule="evenodd" d="M92.9 664.5C80.8 663.6 67.2 660.1 54.0 654.2C30.5 643.9 12.7 624.9 6.3 603.4C-4.9 566.2 6.9 519.8 41.0 466.4C53.8 446.4 73.8 419.6 89.1 401.8C100.2 388.8 115.0 374.1 110.5 380.5C110.0 381.3 109.5 382.0 109.5 382.2C109.5 382.4 107.1 385.5 104.1 389.1C72.9 427.7 46.3 476.4 38.0 510.1C34.6 524.0 33.0 546.0 34.5 558.5C36.1 572.1 45.2 587.7 57.2 597.5C77.6 614.1 100.7 621.3 139.3 623.0C218.2 626.5 319.2 593.6 447.8 522.6C536.5 473.6 615.7 415.2 691.8 342.7C726.5 309.6 752.1 279.5 775.9 244.0C798.2 210.7 811.8 181.3 817.9 153.3C819.2 147.4 819.1 126.1 817.8 120.0C815.0 106.5 807.9 92.4 799.5 83.3C795.5 79.1 787.8 72.5 785.5 71.2C783.6 70.3 783.7 70.2 777.5 76.0C760.6 91.7 746.1 96.1 729.2 90.4C713.9 85.3 703.6 74.0 699.2 57.4C696.4 46.6 696.6 46.7 671.8 46.8C650.3 46.9 632.2 48.0 611.7 50.5C591.1 53.0 578.1 55.3 545.5 62.0C538.8 63.4 532.8 64.5 532.3 64.5C526.6 64.5 563.5 52.3 587.5 46.3C621.4 37.8 669.6 31.0 696.8 31.0C701.5 31.0 701.1 31.3 704.8 25.3C715.6 7.7 738.0 -1.9 754.9 3.9C764.0 7.0 769.6 10.6 775.5 16.8C784.1 26.0 787.4 33.7 789.0 48.5L789.6 53.8L794.7 57.0C819.7 73.0 834.2 92.4 839.2 116.8C848.0 159.5 822.0 221.4 765.4 292.0C716.8 352.8 617.7 439.5 529.1 498.9C398.5 586.4 244.8 653.5 152.8 663.2C136.9 664.9 108.1 665.5 92.9 664.5zM258.8 392.0C242.5 389.2 226.3 378.5 219.9 366.2C215.3 357.3 214.8 355.1 214.6 340.6C214.5 330.1 214.6 327.2 215.2 324.2C219.1 307.0 231.5 293.0 247.4 288.2C251.6 286.9 252.3 286.8 263.0 286.8C283.5 286.7 287.9 288.9 307.0 308.0C322.4 323.4 324.3 326.7 323.9 338.5C323.0 362.4 305.0 384.4 281.2 390.5C273.8 392.4 264.8 393.0 258.8 392.0zM268.8 379.8C270.5 378.1 270.4 375.4 268.8 373.8C267.6 372.7 267.5 372.3 267.5 368.6L267.5 364.5L270.2 364.5L273.0 364.5L273.1 369.1C273.2 373.4 273.3 373.8 274.2 373.8C275.2 373.8 275.3 373.4 275.4 369.1L275.5 364.5L278.3 364.5L281.0 364.5L281.0 369.8C281.0 375.9 281.6 377.0 284.8 377.0C286.1 377.0 287.0 377.4 287.8 378.2C290.2 380.8 294.5 379.1 294.5 375.6C294.5 371.8 290.4 370.1 287.7 372.8C287.0 373.4 285.9 374.0 285.2 374.0C284.0 374.0 284.0 374.0 284.0 369.2L284.0 364.5L285.6 364.5C286.6 364.5 287.6 364.0 288.8 362.8C290.0 361.6 290.5 360.6 290.5 359.6L290.5 358.0L295.2 358.0C300.0 358.0 300.0 358.0 300.0 359.2C300.0 359.9 299.4 361.0 298.8 361.7C296.2 364.2 298.0 368.5 301.5 368.5C305.0 368.5 306.8 364.2 304.2 361.7C303.4 360.9 303.0 359.9 303.0 358.8C303.0 355.5 302.1 355.0 296.0 355.0L290.5 355.0L290.5 352.3L290.5 349.5L295.1 349.4C299.4 349.3 299.8 349.2 299.8 348.2C299.8 347.3 299.3 347.2 295.2 347.0L290.8 346.8L290.6 344.1L290.4 341.5L294.6 341.5C298.5 341.5 298.9 341.6 300.0 342.8C301.6 344.4 304.1 344.4 305.8 342.8C309.5 339.0 304.2 333.8 300.1 337.2C298.8 338.4 298.1 338.5 294.5 338.5L290.4 338.5L290.6 335.9L290.8 333.2L295.4 333.1C299.9 333.0 300.1 332.9 299.9 331.9C299.8 330.8 299.5 330.7 295.1 330.6L290.5 330.5L290.5 327.7L290.5 325.0L295.8 325.0C302.1 325.0 303.0 324.5 303.0 321.4C303.0 320.1 303.4 319.2 304.2 318.3C306.8 315.8 305.0 311.5 301.5 311.5C298.0 311.5 296.2 315.8 298.8 318.3C299.5 319.1 300.0 320.1 300.0 321.0L300.0 322.5L295.2 322.5L290.5 322.5L290.5 320.8C290.5 318.4 288.5 316.1 286.0 315.7L284.0 315.4L284.0 310.7L284.0 306.0L285.4 306.0C286.2 306.0 287.0 306.4 287.4 307.0C288.8 309.2 292.8 309.2 294.0 307.0C296.3 302.7 291.5 298.7 287.9 302.0C286.7 303.0 285.6 303.5 284.5 303.5C281.5 303.5 281.0 304.5 281.0 310.3L281.0 315.5L278.3 315.5L275.5 315.5L275.4 310.9C275.3 306.6 275.2 306.2 274.2 306.2C273.3 306.2 273.2 306.6 273.1 310.9L273.0 315.5L270.2 315.5L267.5 315.5L267.5 311.5C267.5 307.9 267.6 307.4 268.8 306.3C271.7 303.4 269.1 298.3 265.2 299.3C262.0 300.1 261.2 303.5 263.5 306.2C264.9 307.8 265.0 308.2 265.0 311.7L265.0 315.5L262.3 315.5L259.5 315.5L259.4 311.2C259.3 307.7 259.1 306.8 258.4 306.3C257.0 305.4 256.5 306.7 256.5 311.4L256.5 315.5L253.8 315.5L251.0 315.5L251.0 310.1C251.0 304.0 250.8 303.5 247.8 303.5C246.3 303.5 245.5 303.2 244.8 302.3C242.5 299.4 237.5 301.1 237.5 304.7C237.5 308.2 242.3 309.9 244.6 307.2C245.3 306.5 246.2 306.0 247.1 306.0L248.5 306.0L248.5 310.8L248.5 315.5L247.2 315.5C244.2 315.5 241.5 318.4 241.5 321.5C241.5 322.4 241.2 322.5 236.8 322.5L232.0 322.5L232.0 321.0C232.0 320.1 232.4 319.3 233.0 318.9C235.5 317.1 235.3 313.6 232.4 312.0C228.3 309.7 224.8 315.5 228.3 318.7C229.1 319.5 229.5 320.4 229.5 321.6C229.5 324.6 230.3 325.0 236.3 325.0L241.5 325.0L241.5 327.8L241.5 330.5L237.1 330.5C233.5 330.5 232.5 330.7 232.3 331.3C231.8 332.7 232.5 333.0 237.0 333.0L241.5 333.0L241.5 335.8L241.5 338.5L237.4 338.5C233.6 338.5 233.1 338.4 232.1 337.2C229.7 334.7 225.5 336.4 225.5 339.9C225.5 343.7 229.6 345.4 232.3 342.8C233.4 341.6 233.9 341.5 237.5 341.5L241.5 341.5L241.5 344.2L241.5 347.0L236.9 347.1C232.6 347.2 232.2 347.3 232.2 348.2C232.2 349.2 232.6 349.3 236.9 349.4L241.5 349.5L241.5 352.3L241.5 355.0L236.4 355.0C230.6 355.0 229.5 355.5 229.5 358.4C229.5 359.6 229.0 360.6 228.0 361.8C227.2 362.8 226.5 363.9 226.5 364.3C226.5 365.5 227.9 367.8 228.8 368.2C233.4 370.0 236.8 364.8 233.2 361.5C232.5 360.8 232.0 359.8 232.0 359.2C232.0 358.0 232.1 358.0 236.7 358.0L241.4 358.0L241.7 359.7C242.2 362.4 243.9 364.0 246.4 364.3L248.5 364.6L248.5 369.3L248.5 374.0L247.1 374.0C246.2 374.0 245.2 373.5 244.5 372.8C241.9 369.9 237.1 372.1 237.7 375.9C238.2 379.4 241.6 380.6 244.4 378.2C245.2 377.5 246.5 377.0 247.3 377.0C250.5 377.0 251.0 376.0 251.0 370.0L251.0 364.5L253.7 364.5L256.5 364.5L256.6 369.1C256.7 373.2 256.9 373.8 257.7 373.9C259.1 374.2 259.5 373.1 259.5 368.6L259.5 364.4L262.1 364.6L264.8 364.8L264.9 368.6C265.0 372.2 265.0 372.4 263.5 373.9C261.6 375.9 261.5 377.6 263.5 379.5C265.3 381.3 267.1 381.4 268.8 379.8zM265.1 376.9C265.2 376.1 265.6 375.8 266.2 375.8C267.7 375.8 267.6 377.7 266.1 377.9C265.1 378.1 264.9 377.9 265.1 376.9zM240.7 376.3C240.4 375.4 240.8 374.0 241.4 374.0C242.5 374.0 243.2 375.0 242.7 375.8C242.0 377.0 241.1 377.2 240.7 376.3zM289.7 376.3C289.4 375.4 289.8 374.0 290.4 374.0C291.5 374.0 292.2 375.0 291.7 375.8C291.0 377.0 290.1 377.2 289.7 376.3zM229.9 365.7C229.3 365.1 229.5 363.6 230.2 363.3C231.2 363.0 232.1 363.7 231.9 364.8C231.7 365.8 230.5 366.3 229.9 365.7zM300.5 365.2C299.4 364.0 301.2 362.4 302.3 363.6C303.1 364.4 302.6 366.0 301.5 366.0C301.3 366.0 300.8 365.7 300.5 365.2zM245.6 361.2L244.5 360.4L244.5 340.1C244.5 324.9 244.7 319.5 245.1 319.1C246.1 318.1 286.2 318.3 287.2 319.3C287.9 320.0 288.0 322.6 288.0 340.0C288.0 359.3 288.0 360.0 287.0 361.0C286.0 362.0 285.3 362.0 266.4 362.0C249.4 362.0 246.6 361.9 245.6 361.2zM253.4 351.9C253.7 351.5 254.0 350.5 254.2 349.5C255.3 343.9 255.3 344.0 258.0 344.0C260.7 344.0 260.5 343.8 261.5 348.6C262.3 352.0 263.0 352.9 264.1 351.8C264.8 351.2 264.6 349.8 262.4 340.2C261.1 334.2 259.8 329.1 259.4 328.7C258.8 327.9 256.7 327.8 256.3 328.4C255.4 329.8 251.1 351.3 251.6 351.9C252.3 352.7 252.7 352.7 253.4 351.9zM278.0 351.8C278.9 350.7 277.8 349.5 275.9 349.5L274.5 349.5L274.5 340.0L274.5 330.5L276.2 330.5C277.9 330.5 279.0 329.3 278.1 328.4C277.9 328.2 275.4 328.0 272.7 328.1C268.1 328.2 267.8 328.3 267.8 329.2C267.8 330.0 268.1 330.3 269.6 330.4L271.5 330.6L271.5 340.0L271.5 349.5L269.7 349.5C267.8 349.5 267.0 350.5 268.0 351.8C268.9 352.8 277.1 352.8 278.0 351.8zM228.6 341.2C227.8 340.8 227.8 339.8 228.6 339.1C229.5 338.4 230.6 339.1 230.4 340.3C230.2 341.2 229.6 341.6 228.6 341.2zM256.1 340.9C256.3 340.5 256.7 338.7 257.0 336.9C257.8 332.9 258.2 332.9 259.0 337.0C259.3 338.7 259.7 340.4 259.8 340.8C260.0 341.3 259.6 341.5 258.0 341.5C256.5 341.5 256.0 341.3 256.1 340.9zM302.0 340.8C301.5 340.2 301.5 339.8 302.0 339.3C302.8 338.3 304.1 338.9 303.9 340.1C303.7 341.5 302.8 341.7 302.0 340.8zM229.9 316.7C229.3 316.1 229.5 314.6 230.2 314.3C231.2 314.0 232.1 314.7 231.9 315.8C231.7 316.8 230.5 317.3 229.9 316.7zM300.5 316.2C299.4 315.0 301.2 313.4 302.3 314.6C303.1 315.4 302.6 317.0 301.5 317.0C301.3 317.0 300.8 316.7 300.5 316.2zM240.6 305.4C239.9 304.5 240.6 303.4 241.8 303.6C243.0 303.8 243.1 305.7 242.0 305.9C241.5 306.0 240.9 305.7 240.6 305.4zM289.9 305.7C289.0 304.8 289.5 303.4 290.6 303.6C291.4 303.7 291.8 304.1 291.8 304.7C291.8 305.7 290.5 306.3 289.9 305.7zM265.1 303.4C265.2 302.6 265.6 302.2 266.2 302.2C267.7 302.2 267.6 304.2 266.1 304.4C265.1 304.6 264.9 304.4 265.1 303.4z"/></symbol><defs><g id="mk"><path class="e1" d="M566.1 632.2C551.8 628.2 543.5 623.8 536.0 616.3C526.0 606.2 521.8 596.2 521.8 581.8C521.8 573.8 521.8 573.7 523.5 569.2C529.4 554.1 547.9 538.3 565.8 533.3C595.4 524.9 624.0 545.0 628.0 577.2C630.3 594.9 623.0 612.4 609.6 621.5C597.0 629.9 576.2 635.1 566.1 632.2zM403.2 615.2C400.3 614.8 395.5 612.9 392.5 610.9C389.6 609.1 379.5 599.8 379.5 599.0C379.5 598.8 385.9 595.3 393.6 591.2C418.5 578.2 448.3 561.9 462.9 553.2C466.3 551.2 469.3 549.5 469.5 549.5C470.9 549.5 472.1 559.0 471.5 564.5C470.3 574.1 463.1 589.2 454.1 600.8C447.7 609.1 445.8 610.2 435.6 611.5C431.6 612.1 423.9 613.2 418.5 614.0C409.3 615.4 406.7 615.6 403.2 615.2zM260.0 587.5C251.8 584.6 241.4 576.3 238.9 570.6C235.1 562.1 239.5 543.8 248.2 532.5C260.9 516.1 285.7 511.8 307.9 522.3C316.8 526.6 326.4 534.6 331.9 542.5C334.8 546.6 339.5 554.6 340.7 557.6L341.5 559.5L338.1 561.2C328.3 566.1 287.7 580.9 268.4 586.6L262.6 588.4L260.0 587.5zM212.8 563.6C202.7 560.1 171.0 529.6 167.2 519.8C165.2 514.4 169.6 513.5 179.5 517.5C197.0 524.4 212.4 538.0 216.8 550.4C218.3 554.6 218.5 562.4 217.2 563.7C216.2 564.7 215.9 564.7 212.8 563.6zM370.5 545.8C370.5 545.4 371.0 543.6 371.7 541.8C375.0 532.7 381.6 526.3 390.8 523.5C397.4 521.5 421.3 520.9 418.7 522.9C417.5 523.8 373.1 545.8 371.6 546.2C370.8 546.5 370.5 546.4 370.5 545.8zM537.0 506.7C537.0 506.4 539.2 504.7 541.9 502.8C589.3 468.5 590.2 467.9 590.4 469.3C590.6 471.1 587.3 477.8 584.1 482.0C577.8 490.2 568.0 497.1 555.6 502.0C548.2 504.9 537.0 507.7 537.0 506.7zM270.8 505.5C263.2 503.5 252.8 498.2 246.7 493.1C232.9 481.7 228.1 460.2 234.2 436.5C236.6 427.6 244.5 416.7 252.8 411.2C264.9 403.0 280.3 400.9 294.4 405.6C310.7 411.0 326.4 428.0 331.8 446.2C333.7 452.6 333.8 463.2 332.1 469.2C328.6 481.4 319.4 491.1 304.8 498.2C289.2 505.8 279.6 507.9 270.8 505.5zM390.2 504.0C371.8 499.2 353.2 475.8 352.1 456.2C351.3 440.2 366.8 411.5 378.8 407.0C387.5 403.8 406.3 404.5 418.7 408.7C437.1 414.9 452.9 430.5 457.0 446.7C458.7 453.5 458.2 467.5 456.0 473.9C451.2 487.7 432.4 501.2 414.0 504.2C407.1 505.3 394.8 505.2 390.2 504.0zM155.9 500.6C147.4 497.7 142.0 491.8 135.0 477.2C122.8 452.0 114.3 417.7 118.9 411.6C124.0 404.7 146.4 402.7 162.6 407.8C189.7 416.3 207.2 445.4 200.2 470.0C196.3 483.4 184.9 495.4 171.5 500.1C167.4 501.6 159.6 501.8 155.9 500.6zM622.2 499.6C613.4 493.2 610.1 481.3 610.9 459.1L611.1 451.5L623.7 441.1C630.6 435.3 641.2 426.4 647.2 421.3L658.2 412.0L660.8 412.2C667.4 412.9 672.4 416.0 673.5 420.1C675.2 426.4 668.6 440.9 651.9 467.7C638.2 489.6 631.5 498.5 627.3 500.3C624.9 501.3 624.4 501.2 622.2 499.6zM487.8 479.9C480.9 460.4 484.3 444.1 498.6 429.2C509.9 417.4 523.3 411.7 540.8 411.2C557.2 410.6 567.2 413.7 575.0 421.8L577.2 424.1L575.2 425.8C570.2 430.2 539.1 451.7 519.3 464.6C508.1 471.9 490.5 483.0 489.7 483.3C489.4 483.5 488.6 482.0 487.8 479.9zM514.9 391.0C498.0 388.3 484.7 376.9 479.2 360.5C477.1 354.3 477.1 336.0 479.1 328.5C483.4 312.6 492.7 300.5 505.4 294.0C518.1 287.7 539.0 289.6 553.0 298.4C563.0 304.8 569.5 311.8 574.5 321.8C587.9 348.8 576.3 374.2 544.6 386.7C535.4 390.4 522.6 392.2 514.9 391.0zM125.6 386.5C121.2 385.8 117.4 384.2 114.5 381.9L111.9 379.9L110.6 381.1L109.3 382.2L110.3 380.8C111.4 379.1 111.5 378.7 110.6 371.8C109.0 358.9 114.4 312.7 119.2 298.6C121.1 292.9 123.1 290.6 127.0 289.3C140.3 284.9 163.9 293.2 177.0 306.8C187.0 317.2 190.9 327.5 190.4 342.0C189.5 365.4 175.5 380.9 150.9 385.8C145.9 386.7 130.2 387.2 125.6 386.5zM626.2 380.7C617.0 374.4 612.7 369.7 608.6 361.6L606.2 356.8L606.1 347.3C605.9 338.1 606.0 337.7 607.3 333.6C611.8 319.8 630.6 299.3 644.2 293.2C650.6 290.4 654.1 289.8 663.0 289.8C672.5 289.8 675.9 290.5 683.8 294.2C694.1 299.1 698.4 303.4 700.7 311.0C702.1 315.6 701.8 317.5 699.3 320.8C694.7 326.9 641.7 375.1 632.2 381.9C630.1 383.4 630.1 383.4 626.2 380.7zM513.0 272.3C495.9 268.4 478.0 254.6 470.8 239.8C463.8 225.3 467.9 211.9 484.1 196.2C491.7 188.9 499.9 184.4 510.6 181.6C531.5 176.1 562.2 182.2 570.0 193.3C574.1 199.3 575.4 222.3 572.3 234.1C567.5 252.5 553.9 266.2 535.4 271.3C529.5 272.9 518.2 273.4 513.0 272.3zM136.7 260.5C131.8 259.0 132.3 253.6 138.8 237.0C148.8 211.8 162.9 186.8 168.4 184.5C173.3 182.5 184.8 193.8 188.1 203.8C196.5 229.1 179.6 253.1 148.5 260.0C144.0 261.0 139.3 261.2 136.7 260.5zM623.8 258.8C613.6 255.1 602.0 243.3 597.1 231.7C588.6 211.8 592.7 186.1 606.6 171.2C615.6 161.7 624.0 158.3 637.5 158.6C646.8 158.8 650.2 160.2 655.9 166.2C663.7 174.4 679.7 201.6 685.3 216.1C688.4 224.0 688.6 233.4 685.8 238.2C678.5 250.7 638.2 264.1 623.8 258.8zM267.5 158.7C255.8 157.5 247.4 154.7 238.9 148.9C228.0 141.6 219.7 128.8 221.5 122.1C223.5 114.5 239.2 99.5 259.0 86.4C267.3 80.8 293.5 65.0 294.4 65.0C295.2 65.0 311.7 82.1 314.4 85.8C322.2 96.2 325.5 111.3 323.5 126.3C320.9 145.0 305.1 155.9 276.8 158.5C273.7 158.8 270.8 159.0 270.2 158.9C269.7 158.9 268.5 158.8 267.5 158.7zM517.1 156.8C504.9 154.1 492.4 147.0 486.8 139.7C474.6 123.8 474.3 91.8 486.1 76.2C494.5 65.2 502.5 61.0 511.8 62.5C525.3 64.6 565.6 84.9 572.8 93.2C583.7 105.6 582.2 127.8 569.7 140.8C561.3 149.4 550.5 155.2 539.9 156.7C530.1 158.1 523.5 158.1 517.1 156.8zM384.5 139.5C375.7 138.4 368.1 134.5 360.6 127.3C351.0 118.1 347.0 108.1 345.8 90.0C344.4 70.3 354.1 50.6 367.4 45.9C378.7 42.0 403.2 43.1 414.6 48.0C423.6 51.8 437.7 67.5 444.0 80.7C448.0 88.9 448.7 102.2 445.7 111.1C441.2 124.1 428.2 134.9 412.5 138.8C408.7 139.7 389.8 140.2 384.5 139.5z"/><path class="e2" transform="translate(330 279) scale(2.1) translate(-269 -340)" d="M258.8 392.0C242.5 389.2 226.3 378.5 219.9 366.2C215.3 357.3 214.8 355.1 214.6 340.6C214.5 330.1 214.6 327.2 215.2 324.2C219.1 307.0 231.5 293.0 247.4 288.2C251.6 286.9 252.3 286.8 263.0 286.8C283.5 286.7 287.9 288.9 307.0 308.0C322.4 323.4 324.3 326.7 323.9 338.5C323.0 362.4 305.0 384.4 281.2 390.5C273.8 392.4 264.8 393.0 258.8 392.0z"/><path class="e2" d="M92.9 664.5C80.8 663.6 67.2 660.1 54.0 654.2C30.5 643.9 12.7 624.9 6.3 603.4C-4.9 566.2 6.9 519.8 41.0 466.4C53.8 446.4 73.8 419.6 89.1 401.8C100.2 388.8 115.0 374.1 110.5 380.5C110.0 381.3 109.5 382.0 109.5 382.2C109.5 382.4 107.1 385.5 104.1 389.1C72.9 427.7 46.3 476.4 38.0 510.1C34.6 524.0 33.0 546.0 34.5 558.5C36.1 572.1 45.2 587.7 57.2 597.5C77.6 614.1 100.7 621.3 139.3 623.0C218.2 626.5 319.2 593.6 447.8 522.6C536.5 473.6 615.7 415.2 691.8 342.7C726.5 309.6 752.1 279.5 775.9 244.0C798.2 210.7 811.8 181.3 817.9 153.3C819.2 147.4 819.1 126.1 817.8 120.0C815.0 106.5 807.9 92.4 799.5 83.3C795.5 79.1 787.8 72.5 785.5 71.2C783.6 70.3 783.7 70.2 777.5 76.0C760.6 91.7 746.1 96.1 729.2 90.4C713.9 85.3 703.6 74.0 699.2 57.4C696.4 46.6 696.6 46.7 671.8 46.8C650.3 46.9 632.2 48.0 611.7 50.5C591.1 53.0 578.1 55.3 545.5 62.0C538.8 63.4 532.8 64.5 532.3 64.5C526.6 64.5 563.5 52.3 587.5 46.3C621.4 37.8 669.6 31.0 696.8 31.0C701.5 31.0 701.1 31.3 704.8 25.3C715.6 7.7 738.0 -1.9 754.9 3.9C764.0 7.0 769.6 10.6 775.5 16.8C784.1 26.0 787.4 33.7 789.0 48.5L789.6 53.8L794.7 57.0C819.7 73.0 834.2 92.4 839.2 116.8C848.0 159.5 822.0 221.4 765.4 292.0C716.8 352.8 617.7 439.5 529.1 498.9C398.5 586.4 244.8 653.5 152.8 663.2C136.9 664.9 108.1 665.5 92.9 664.5z"/></g></defs><symbol id="mark-jonathan" viewBox="0 0 843 667"><use href="#mk"/><g class="e3" transform="translate(261 211) scale(1.36)"><rect x="10" y="38" width="24" height="24" rx="6"/><rect x="66" y="12" width="24" height="24" rx="6"/><circle cx="78" cy="76" r="13"/><path d="M34 50h14M66 24h-8a10 10 0 0 0-10 10v32a10 10 0 0 0 10 10h7"/><path d="M72.500 76l4 4 7-8" stroke-width="5"/></g></symbol><symbol id="mark-lilly" viewBox="0 0 843 667"><use href="#mk"/><g class="e3" transform="translate(261 211) scale(1.36)"><rect x="27" y="27" width="46" height="46" rx="8"/><path d="M39 27V12M61 27V12M39 88V73M61 88V73M27 39H12M27 61H12M88 39H73M88 61H73"/><circle cx="50" cy="50" r="7" class="e3f"/></g></symbol><symbol id="mark-reece" viewBox="0 0 843 667"><use href="#mk"/><g class="e3" transform="translate(261 211) scale(1.36)"><path d="M18 84h66M27 84V66M48 84V53M69 84V40"/><path d="M19 47L44 27l12 8 25-21M66 13l16 0 0 16"/></g></symbol></svg>
+<header><div class="w"><div class="logos"><img src="design/barnsley-college.png" width="160" height="53" alt="Barnsley College"><a class="lp" href="#home" aria-label="AI Career Launchpad portfolio, home"><svg aria-hidden="true"><use href="#emblem"/></svg><span>AI Career<br>Launchpad</span></a></div><nav id="nav" aria-label="Main"></nav></div></header>
+<div id="sample" hidden><div class="w">Sample site. Sam Taylor is invented, and so is all of the work shown.</div></div>
+<main id="main"><div class="w s"><p>Loading the portfolio…</p></div></main>
+<dialog id="view" aria-labelledby="vt"><div class="vh"><h2 id="vt"></h2><div class="vt"><span class="zoom" id="vz"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zf" type="button" aria-label="Fit to width" title="Fit to width">100%</button><button id="zi" type="button" aria-label="Zoom in">+</button></span><button id="vd" type="button" class="out">Download</button><button id="vx" type="button">Close</button></div></div><p id="vm" role="status"></p><div id="vb" tabindex="0" aria-label="File contents"></div></dialog>
+<footer><div class="w"><svg aria-hidden="true"><use href="#emblem"/></svg><span id="foot"></span><span class="fl"><a href="#challenges">Challenges</a><a href="#update">Update this portfolio</a></span></div></footer>
+<script>
+{
+const WEEKS = 24;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const num = n => String(n).padStart(2, "0");
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+/* Reads "Label: text" lines. Text can run on over several lines until the next label. */
+function fields(text, labels) {
+  const out = {}; let key = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const m = raw.match(/^\s*([A-Za-z ]+?)\s*:\s?(.*)$/), k = m && m[1].toLowerCase();
+    if (k && labels.includes(k)) { key = k; out[key] = m[2]; }
+    else if (key) out[key] += "\n" + raw;
+  }
+  for (const k in out) out[k] = out[k].trim();
+  return out;
+}
+const ENTRY = ["title", "duty", "evidence", "teams only", "what i did", "what i learned", "picture", "picture description", "proud of this", "home page"];
+const SET = ["name", "photo", "headline", "about", "linkedin", "jonathan section", "jonathan about", "jonathan official", "lilly section", "lilly about", "lilly official", "reece section", "reece about", "reece official"];
+const CLS = { jonathan: "jon", lilly: "lil", reece: "ree" };
+const WHO = { jonathan: "Jonathan Blackledge", lilly: "Lilly Bautista Gutierrez", reece: "Reece Tinkler" };
+
+async function read(path) {
+  if (window.FILES) return window.FILES[path] || "";
+  try { const r = await fetch(path, { cache: "no-cache" }); return r.ok ? await r.text() : ""; } catch { return ""; }
+}
+function parseWeek(text, week) {
+  return text.split(/^##\s+/m).slice(1).map(part => {
+    const nl = part.indexOf("\n"), who = part.slice(0, nl).trim().toLowerCase().split(/\s/)[0];
+    const e = { week, who, ...fields(part.slice(nl + 1), ENTRY) }; e.slots = slots(e); return e;
+  }).filter(e => CLS[e.who]);
+}
+const done = e => !!(e["what i did"] || e["what i learned"] || e.slots.some(s => s.file));
+
+/* Evidence lines look like this:  - Name (what to upload) [after Report 5 is marked] = file or link */
+function slots(e) {
+  return (e.evidence || "").split("\n").map(l => l.match(/^\s*-\s*([^=]*)=\s*(.*)$/)).filter(Boolean).map(m => {
+    const wait = m[1].match(/\[(.*?)\]/), hint = m[1].match(/\(([^)]*)\)/), file = m[2].trim();
+    return { name: m[1].replace(/\[.*?\]|\([^)]*\)/g, "").trim() || file, hint: hint ? hint[1] : "", wait: wait ? wait[1] : "", file, week: e.week, who: e.who };
+  }).filter(s => s.name);
+}
+const isWeb = f => /^https?:\/\//i.test(f);
+const fileUrl = f => isWeb(f) ? f : "files/" + f.replace(/^\/?files\//i, "").split("/").map(encodeURIComponent).join("/");
+const KINDS = [[/\.pdf$/i, "PDF", "PDF"], [/\.(docx?|odt|txt|rtf)$/i, "DOC", "Document"], [/\.(xlsx?|ods|csv)$/i, "XLS", "Spreadsheet"], [/\.(pptx?|odp)$/i, "PPT", "Slides"], [/\.(py|js|json|ipynb|html)$/i, "</>", "Code"], [/\.(png|jpe?g|gif|webp|svg)$/i, "IMG", "Picture"], [/\.(mp4|webm|mov)$/i, "VID", "Video"], [/\.(zip|tm)$/i, "ZIP", "Zip file"]];
+const kind = f => isWeb(f) ? (/teachablemachine/i.test(f) ? ["AI", "Try the model"] : ["WEB", "Link"]) : (KINDS.find(k => k[0].test(f)) || [0, "FILE", "File"]).slice(1);
+const icon = t => `<svg class="doc" viewBox="0 0 44 54" aria-hidden="true"><path d="M6 1h22l15 15v32a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5z"/><path class="fold" d="M28 1v10a5 5 0 0 0 5 5h10z"/><text x="22" y="39" text-anchor="middle">${esc(t)}</text></svg>`;
+const doc = (s, wk) => { const [t, label] = kind(s.file); return `<a class="file ${CLS[s.who]}" href="${esc(officeUrl(s.file))}" data-file="${esc(s.file)}" target="_blank" rel="noopener">${icon(t)}<span><b>${esc(s.name)}</b><small>${label}${wk ? `, week ${s.week}` : ""}</small></span></a>`; };
+const filesOf = e => e.slots.filter(s => s.file);
+const yes = v => /^y/i.test(v || "");
+/* The large picture for an entry: the first picture in its evidence */
+const IMAGE = /\.(png|jpe?g|gif|webp|svg)$/i;
+const picOf = e => e.slots.find(s => s.file && !isWeb(s.file) && IMAGE.test(s.file));
+const pic = e => { const s = picOf(e); return s ? (window.DOCS && window.DOCS[s.file] ? window.DOCS[s.file][0].img : fileUrl(s.file)) : picUrl(e.picture); };
+const altOf = e => e["picture description"] || (picOf(e) || {}).name || "";
+const proud = e => done(e) && (yes(e["proud of this"]) || yes(e["home page"]));
+const picUrl = name => { let p = (name || "").trim(); if (!p) return ""; p = p.replace(/^\/?images\//i, ""); return (window.PICS && window.PICS[p]) || "images/" + encodeURIComponent(p); };
+const paras = t => esc(t).split(/\n\s*\n/).map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+
+/* Works out the GitHub address from the website address */
+function repo() {
+  const h = location.hostname.match(/^([^.]+)\.github\.io$/i); if (!h) return null;
+  const first = location.pathname.split("/").filter(Boolean)[0];
+  return `https://github.com/${h[1]}/${first && !/\.html$/.test(first) ? first : location.hostname}`;
+}
+const editUrl = f => repo() && `${repo()}/edit/main/${f}`;
+const picsUrl = () => repo() && `${repo()}/upload/main/images`;
+
+let S = {}, ALL = [];
+const of = who => ALL.filter(e => e.who === who);
+const id = e => `${e.who}-w${e.week}`;
+const nameOf = who => S[who + " section"] || WHO[who];
+
+const MARK = who => `<svg class="mark" aria-hidden="true"><use href="#mark-${who}"/></svg>`;
+const EMBLEM = `<svg aria-hidden="true"><use href="#emblem"/></svg>`;
+const first = t => esc((t || "").split("\n")[0]);
+const card = e => `<article class="card ${CLS[e.who]}${pic(e) ? "" : " plain"}"><a href="#${id(e)}">${pic(e) ? `<img class="pic" src="${esc(pic(e))}" alt="${esc(altOf(e))}">` : ""}<span class="tx"><span class="tag">${esc(nameOf(e.who))}, week ${e.week}</span><h3>${esc(e.title)}</h3>${pic(e) ? `<span class="soft">${first(e["what i did"] || e["what i learned"])}</span>` : `<q>${first(e["what i learned"] || e["what i did"])}</q>`}${filesOf(e).length ? `<small class="n">${filesOf(e).length === 1 ? "1 piece" : filesOf(e).length + " pieces"} of evidence</small>` : ""}</span></a></article>`;
+
+function map() {
+  const cell = e => done(e) ? `<a href="#${id(e)}" title="Week ${e.week}: ${esc(e.title)}" aria-label="Week ${e.week}: ${esc(e.title)}">${e.week}</a>` : `<span>${e.week}</span>`;
+  return `<div class="map">${Object.keys(CLS).map(w => `<div class="row ${CLS[w]}"><a href="#${w}">${esc(nameOf(w))}</a><div class="cells">${of(w).map(cell).join("")}</div></div>`).join("")}</div>`;
+}
+/* The circle next to your name: your photo, or your initials if there is no photo */
+const initials = () => esc((S.name || "").split(/\s+/).filter(Boolean).map(x => x[0]).filter((x, i, a) => i === 0 || i === a.length - 1).join("").toUpperCase());
+function face() {
+  if (S.photo) return `<div class="face"><img id="photo" src="${esc(picUrl(S.photo))}" alt="${esc(S.name)}"></div>`;
+  return !S.name || S.name === "Your name" ? `<div class="face ask">Your photo</div>` : `<div class="face" aria-hidden="true">${initials()}</div>`;
+}
+function home() {
+  const written = ALL.filter(done), star = written.filter(proud).reverse();
+  const show = star.length ? star : written.slice(-3).reverse();
+  return `<section class="hero"><div class="w"><div class="tx"><div class="who">${face()}<h1>${esc(S.name || "Your name")}</h1></div><p class="lead">${esc(S.headline)}</p>${paras(S.about || "")}
+  ${safeUrl(S.linkedin) ? `<a class="btn" href="${esc(safeUrl(S.linkedin))}">Find me on LinkedIn</a>` : ""}</div>${EMBLEM}</div></section>
+  <section class="s t"><div class="w"><h2>My 24 weeks, one dot at a time</h2>${map()}</div></section>
+  <section class="s"><div class="w"><h2>${written.length ? "Work I am proud of" : "The first entry goes here"}</h2>${show.length ? `<div class="grid">${show.map(card).join("")}</div>` : `<p>Nothing written yet. <a href="#update">Open the update page</a> and fill in week 1.</p>`}</div></section>
+  <!-- MY OWN SECTION STARTS HERE -->
+  <!-- MY OWN SECTION ENDS HERE -->
+  <section class="three" aria-label="What I am learning">${Object.keys(CLS).map(w => `<a class="${CLS[w]}" href="#${w}">${MARK(w)}<h3>${esc(nameOf(w))}</h3><p>${esc(S[w + " about"])}</p>${S[w + " official"] ? `<p class="off">${esc(S[w + " official"])}</p>` : ""}<b>With ${WHO[w]}. ${of(w).filter(done).length} of ${WEEKS} weeks written up</b></a>`).join("")}</section>`;
+}
+function entry(e) {
+  const block = (h, t) => t ? `<div><h4>${h}</h4>${paras(t)}</div>` : "";
+  return `<article class="entry ${CLS[e.who]}${pic(e) ? "" : " nopic"}" id="${id(e)}"><div class="wk">Week <b>${e.week}</b></div><div class="b"><h3>${esc(e.title)}</h3>${e.duty ? `<span class="soft small">${/,/.test(e.duty) ? "Duties" : "Duty"} ${esc(e.duty)}</span>` : ""}
+  ${block("What I did", e["what i did"])}${block("What I learned", e["what i learned"])}
+  ${filesOf(e).length ? `<div><h4>Evidence</h4><div class="files">${filesOf(e).map(f => doc(f)).join("")}</div></div>` : ""}</div>${pic(e) ? `<figure>${picOf(e) ? `<a class="open" href="${esc(pic(e))}" data-file="${esc(picOf(e).file)}" data-name="${esc(altOf(e))}" title="Open larger">` : "<span>"}<img src="${esc(pic(e))}" alt="${esc(altOf(e))}" data-name="${esc(picOf(e) ? picOf(e).file : e.picture)}">${picOf(e) ? "</a>" : "</span>"}<figcaption>${esc(altOf(e))}</figcaption></figure>` : ""}</article>`;
+}
+function section(who) {
+  const list = of(who).filter(done).reverse();
+  return `<section class="hero sub ${CLS[who]}"><div class="w"><div class="tx"><h1>${esc(nameOf(who))}</h1><p class="lead">${esc(S[who + " about"])}</p>${S[who + " official"] ? `<p>${esc(S[who + " official"])}</p>` : ""}<p>Classes with ${WHO[who]}. ${list.length} of ${WEEKS} weeks written up.</p></div>${MARK(who)}</div></section>
+  <section class="s"><div class="w">${list.length ? list.map(entry).join("") : `<p>Nothing written for this class yet. <a href="#update">Open the update page</a> to add the first entry.</p>`}</div></section>`;
+}
+/* Opens a file on the page where it can. Word, Excel and PowerPoint files use Microsoft's free web viewer. */
+const blocks = list => list.map(b => Array.isArray(b) ? table(b) : b.img ? `<img src="${esc(b.img)}" alt="${esc(b.alt)}">` : b.code ? `<pre>${esc(b.code)}</pre>` : b[0] === "#" ? `<h3>${esc(b.slice(2))}</h3>` : `<p>${esc(b)}</p>`).join("");
+const table = rows => `<div class="scroll"><table>${rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
+const csv = t => t.trim().split(/\r?\n/).slice(0, 200).map(l => [...l.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].slice(0, -1).map(m => m[1].replace(/^"|"$/g, "").replace(/""/g, '"')));
+
+/* The window that files open in. "view" remembers what is open so the zoom and download buttons know what to do. */
+const NOTFOUND = f => `File not found: "${f}". Check the spelling, the capital letters and the ending match the file in the files folder.`;
+const view = { zoom: 1, draw: null, url: "", file: "", job: 0 };
+function openView(title, url, file, zoomable = false) {
+  Object.assign(view, { zoom: 1, draw: null, url: url || "", file, job: view.job + 1 });
+  $("vt").textContent = title; $("vm").textContent = ""; $("vb").innerHTML = "";
+  $("vb").className = zoomable ? "pages" : ""; $("view").className = zoomable ? "big" : "";
+  $("vz").hidden = !zoomable; $("vd").hidden = !url; $("zf").textContent = "100%";
+  if (!$("view").open) $("view").showModal();
+}
+function zoom(to) {
+  if (!view.draw) return;
+  const b = $("vb"), x = (b.scrollLeft + b.clientWidth / 2) / b.scrollWidth, y = b.scrollTop / b.scrollHeight;
+  view.zoom = Math.min(4, Math.max(.5, to)); $("zf").textContent = Math.round(view.zoom * 100) + "%";
+  view.draw(); b.scrollLeft = x * b.scrollWidth - b.clientWidth / 2; b.scrollTop = y * b.scrollHeight;
+}
+/* Reads a file. Files built into the sample page are stored as text, so those are decoded instead. */
+async function bytesOf(url) {
+  if (url.startsWith("data:")) return Uint8Array.from(atob(url.split(",")[1]), c => c.charCodeAt(0));
+  const r = await fetch(url); if (!r.ok) throw { missing: true }; return new Uint8Array(await r.arrayBuffer());
+}
+const room = () => Math.max(200, $("vb").clientWidth - 36);
+function openPicture(url, alt) {
+  const i = new Image(); i.alt = alt; i.onerror = () => { $("vm").textContent = NOTFOUND(view.file); $("vz").hidden = $("vd").hidden = true; i.remove(); };
+  i.src = url; $("vb").append(i); view.draw = () => { i.style.width = room() * view.zoom + "px"; }; view.draw();
+}
+let reader;
+async function openPdf(url, file) {
+  const job = view.job, gone = () => job !== view.job || !$("view").open, base = window.PDFBASE || new URL("design/pdf-reader/", document.baseURI).href;
+  $("vm").textContent = "Opening the PDF…";
+  try {
+    const bytes = await bytesOf(url);
+    reader = reader || await import(base + "pdf.min.mjs"); reader.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
+    const pdf = await reader.getDocument({ data: bytes, isEvalSupported: false }).promise;
+    if (gone()) return pdf.destroy();
+    const pages = [];
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const p = await pdf.getPage(n), box = document.createElement("div"); if (gone()) return pdf.destroy();
+      box.className = "page"; box.setAttribute("role", "group"); box.setAttribute("aria-label", `Page ${n} of ${pdf.numPages}`); $("vb").append(box); pages.push({ p, box, n, drawn: 0, near: false });
+    }
+    const paint = async g => {                      // draws a page when it is close to the screen
+      const w = g.box.clientWidth; if (!g.near || g.drawn === w) return; g.drawn = w;
+      const v = g.p.getViewport({ scale: 1 }), dpr = Math.min(devicePixelRatio || 1, 2, 4000 / w), c = document.createElement("canvas"), vp = g.p.getViewport({ scale: w / v.width * dpr });
+      c.width = vp.width; c.height = vp.height; c.setAttribute("aria-hidden", "true");
+      await g.p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      if (g.drawn !== w || gone()) return;
+      const words = document.createElement("div"); words.className = "sr"; words.textContent = (await g.p.getTextContent()).items.map(t => t.str).join(" ");
+      g.box.replaceChildren(c, words);
+    };
+    const seen = new IntersectionObserver(es => es.forEach(e => { const g = pages.find(x => x.box === e.target); g.near = e.isIntersecting; if (g.near) paint(g); else if (g.drawn) { g.drawn = 0; g.box.replaceChildren(); } }), { root: $("vb"), rootMargin: "600px" });
+    view.draw = () => pages.forEach(g => { const v = g.p.getViewport({ scale: 1 }), w = Math.round(room() * view.zoom); g.box.style.width = w + "px"; g.box.style.height = Math.round(w * v.height / v.width) + "px"; paint(g); });
+    view.draw(); pages.forEach(g => seen.observe(g.box));
+    $("vm").textContent = pdf.numPages === 1 ? "1 page" : `${pdf.numPages} pages. Scroll to read on.`;
+    $("view").addEventListener("close", () => { seen.disconnect(); pdf.destroy(); }, { once: true });
+  } catch (e) {
+    if (gone()) return;
+    $("vz").hidden = true; $("vd").hidden = !!e.missing;
+    $("vm").textContent = e.missing ? NOTFOUND(file) : "This PDF could not be shown here. Use Download to open it on your computer.";
+  }
+}
+async function download() {
+  const name = view.file.split("/").pop().replace(/\.png$/i, view.url.startsWith("data:image/svg") ? ".svg" : "$&");
+  if (window.claude && window.claude.use) {          // only used by the sample page inside Claude
+    const d = await window.claude.use("downloads");
+    if (d) { try { await d.save({ filename: name, data: new Blob([await bytesOf(view.url)], { type: view.url.slice(5).split(/[;,]/)[0] }) }); } catch { $("vm").textContent = "The download was not saved."; } return; }
+  }
+  const a = document.createElement("a"); a.href = view.url; a.download = name; document.body.append(a); a.click(); a.remove();
+}
+async function openFile(ev, a) {
+  const f = a.dataset.file, name = a.dataset.name || a.querySelector("b").textContent, sample = window.DOCS && window.DOCS[f];
+  const show = (html, url) => { openView(name, url, f); $("vb").innerHTML = html; };
+  const pdf = /\.pdf$/i.test(f) && !isWeb(f) && (window.PDFS ? window.PDFS[f] : fileUrl(f));
+  if (pdf) { ev.preventDefault(); openView(name, pdf, f, true); return openPdf(pdf, f); }
+  if (sample && sample[0].img) { ev.preventDefault(); openView(name, sample[0].img, f, true); return openPicture(sample[0].img, sample[0].alt); }
+  if (sample) { ev.preventDefault(); return show(blocks(sample)); }
+  if (window.FILES || isWeb(f)) return;
+  const url = fileUrl(f);
+  if (/\.(png|jpe?g|gif|webp|svg)$/i.test(f)) { ev.preventDefault(); openView(name, url, f, true); return openPicture(url, name); }
+  if (/\.(csv|txt|py|js|json|md)$/i.test(f)) {
+    ev.preventDefault(); const r = await fetch(url).catch(() => 0), t = r && r.ok ? await r.text() : null;
+    return show(t === null ? `<p>${esc(NOTFOUND(f))}</p>` : /\.csv$/i.test(f) ? table(csv(t)) : `<pre>${esc(t)}</pre>`, t === null ? "" : url);
+  }
+}
+const officeUrl = f => repo() && !isWeb(f) && /\.(docx?|xlsx?|pptx?)$/i.test(f) ? "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(new URL(fileUrl(f), location.href.split("#")[0]).href) : fileUrl(f);
+
+function evidence() {
+  const all = ALL.flatMap(filesOf);
+  return `<section class="hero sub"><div class="w"><div class="tx"><h1>Evidence</h1><p class="lead">Things I made in class, using practice data or with company details taken out.</p><p>${all.length} ${all.length === 1 ? "piece" : "pieces"} so far.</p></div>${EMBLEM}</div></section>
+  ${Object.keys(CLS).map((w, i) => { const l = all.filter(s => s.who === w); return `<section class="s${i % 2 ? " t" : ""}"><div class="w"><h2 class="mh ${CLS[w]}">${MARK(w)}${esc(nameOf(w))}</h2>${l.length ? `<div class="files wide">${l.map(s => doc(s, true)).join("")}</div>` : `<p>Nothing added yet.</p>`}</div></section>`; }).join("")}`;
+}
+/* What to make, for one teacher in one week */
+const todo = e => `${e.slots.length ? `<ul>${e.slots.map((s, i) => `<li class="${s.file ? "ok" : ""}"><span class="box" aria-hidden="true">${s.file ? "✓" : ""}</span><span>${s.file ? `<span class="sr">Added: </span>` : ""}<b>${esc(s.name)}</b>${s.hint ? `<small>${esc(s.hint[0].toUpperCase() + s.hint.slice(1))}${i === 0 && e.slots.length > 1 ? ". Main piece" : ""}</small>` : ""}${s.wait ? `<small class="wait">Wait: ${esc(s.wait)}</small>` : ""}</span></li>`).join("")}</ul>` : `<p>Nothing new to publish. Use the time to improve an earlier piece.</p>`}${e["teams only"] ? `<p class="teams"><b>Teams only, not here</b>${esc(e["teams only"])}</p>` : ""}`;
+function plan() {
+  return `<section class="hero sub"><div class="w"><div class="tx"><h1>What to make each week</h1><p class="lead">One main piece for each class. The rest is extra.</p><p>Pieces built on practice data can go on this site. Anything about your real workplace, or for a report, goes to Teams.</p></div>${EMBLEM}</div></section>
+  <section class="s"><div class="w">${Array.from({ length: WEEKS }, (_, i) => `<div class="pw" id="plan-w${i + 1}"><div class="wk lil">Week <b>${i + 1}</b></div>${ALL.filter(e => e.week === i + 1).map(e => `<div class="${CLS[e.who]}"><h3>${WHO[e.who]}</h3><div class="todo">${todo(e)}</div></div>`).join("")}</div>`).join("")}</div></section>`;
+}
+/* Lists what is on the home page now, with a way to change each one */
+function picks() {
+  const l = ALL.filter(proud).reverse(), edit = e => editUrl(`weeks/week-${num(e.week)}.txt`);
+  if (!l.length) return `<p class="miss">Nothing chosen yet, so your home page shows your three latest entries.</p>`;
+  return `<div class="picks"><b>On your home page now</b><ul>${l.map(e => `<li class="${CLS[e.who]}"><span><a href="#${id(e)}">${esc(e.title)}</a><small>${esc(nameOf(e.who))}, week ${e.week}</small></span>${edit(e) ? `<a href="${edit(e)}" target="_blank" rel="noopener">Change</a>` : ""}</li>`).join("")}</ul></div>`;
+}
+function update() {
+  let next = 1; while (next < WEEKS && ALL.some(e => e.week === next && done(e))) next++;
+  return `<section class="hero sub"><div class="w"><div class="tx"><h1>Update my portfolio</h1><p class="lead">Do this once a week. It takes about fifteen minutes, and you need to be signed in to GitHub.</p></div>${EMBLEM}</div></section>
+  <section class="s"><div class="w"><ol class="steps">
+  <li><div><h3>Pick the week and see what to make</h3><label for="wk">Week</label><select id="wk">${Array.from({ length: WEEKS }, (_, i) => `<option value="${i + 1}"${i + 1 === next ? " selected" : ""}>Week ${i + 1}${ALL.some(e => e.week === i + 1 && done(e)) ? " (started)" : ""}</option>`).join("")}</select><div class="ideas" id="ideas"></div><a href="#plan">See all 24 weeks</a></div></li>
+  <li><div><h3>Upload your evidence</h3><p>Give each file a short name with no spaces, such as <b>week-03-business-case.docx</b>. Drag it onto the page that opens, then press Commit changes. Files can be up to 25 MB, so share videos as a link.</p><div class="acts"><a class="btn" id="addfile">Upload files</a></div><p>Documents, code, screenshots and photos all go in the same place. The first picture in a week's evidence also shows large beside your writing.</p></div></li>
+  <li><div><h3>Check it is safe to be public</h3><ul class="chk"><li>No company names, customer details or real figures from your host organisation, unless they have agreed in writing.</li><li>Practice data only. Open each document and check every sheet and page.</li><li>No passwords, API keys or email addresses in screenshots, code or logs.</li><li>Teachable Machine: share the exported model, never the saved project. The project keeps your webcam pictures.</li><li>Nobody else's name or face without asking them.</li><li>No report answers until that report has been marked. What you learned is fine to share.</li></ul><p>Anyone can read your files on GitHub, including older versions. Deleting something later does not remove it from the history.</p></div></li>
+  <li><div><h3>Write your entry</h3><p>The button opens this week's file. Type the file name after each = sign, then add a sentence or two about what you did and learned.</p><pre id="peek"></pre><a class="btn" id="edit">Open the week</a></div></li>
+  <li><div><h3>Choose the work you are proud of</h3><p>In the same file, type <b>yes</b> after <b>Proud of this</b> and that piece goes on your home page. Three to five pieces is plenty, and the newest one shows biggest. To take one off, change it back to <b>no</b>.</p>${picks()}</div></li>
+  <li><div><h3>Save it</h3><p>Press <b>Commit changes</b> and say what you added, such as "Week 5 process map". Your website updates itself, usually in a minute or two and at most about ten.</p></div></li></ol></div></section>
+  <section class="s"><div class="w setts"><h2>Want to do more with it?</h2><p>Seven challenges teach you to use GitHub properly and improve your site, one step at a time.</p><div class="acts"><a class="btn" href="#challenges">See the challenges</a></div></div></section>
+  <section class="s t"><div class="w"><h2>Change your name, photo or introduction</h2><div class="setts"><p>To add your photo, upload it first, then open settings and type its file name after <b>Photo</b>, such as <b>me.jpg</b>. A square head-and-shoulders picture works best. It is optional: without one, the circle shows your initials.</p><div class="acts"><a class="btn alt" id="addphoto">Upload my photo</a><a class="btn alt" id="sett">Open settings</a></div></div></div></section>`;
+}
+function wireUpdate() {
+  const link = (el, url, label) => { if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener"; } else { el.removeAttribute("href"); el.textContent = label + " (works once your site is on GitHub)"; } };
+  const go = () => {
+    const w = +$("wk").value, f = `weeks/week-${num(w)}.txt`, es = ALL.filter(e => e.week === w);
+    $("ideas").innerHTML = es.map(e => `<div class="${CLS[e.who]}"><h3>${WHO[e.who]}</h3><p class="small">${esc(e.title)}</p><div class="todo">${todo(e)}</div></div>`).join("");
+    const e = es.find(x => x.who === "lilly") || es[0];
+    $("peek").textContent = e ? `## ${WHO[e.who]}\nEvidence:\n${e.evidence || ""}\nWhat I did: ${e["what i did"] || ""}\nWhat I learned: ${e["what i learned"] || ""}\nProud of this: ${proud(e) ? "yes" : "no"}` : "";
+    link($("edit"), editUrl(f), "Open week " + w); if (editUrl(f)) $("edit").textContent = "Open week " + w;
+  };
+  link($("addfile"), repo() && `${repo()}/upload/main/files`, "Upload files"); link($("addphoto"), picsUrl(), "Upload my photo"); link($("sett"), editUrl("settings.txt"), "Open settings");
+  $("wk").addEventListener("change", go); go();
+}
+/* Challenges: the wording is in design/challenges.json, and what you have finished is in challenges.txt */
+let TASKS = [], FINISHED = new Set();
+const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+const PLACES = {
+  settings: () => editUrl("settings.txt"), photo: picsUrl, week1: () => editUrl("weeks/week-01.txt"), index: () => editUrl("index.html"), done: () => editUrl("challenges.txt"),
+  history1: () => repo() && repo() + "/commits/main/weeks/week-01.txt", view: () => repo() && repo() + "/blob/main/index.html", test: () => repo() && repo() + "/new/main?filename=test.html",
+  issues: () => repo() && repo() + "/issues", pulls: () => repo() && repo() + "/pulls", repo, seetest: () => repo() && new URL("test.html", location.href.split("#")[0]).href
+};
+function task(c, open) {
+  let k = 0;
+  const step = x => typeof x === "string" ? `${k++ ? "</li>" : ""}<li><p>${rich(x)}</p>`
+    : x.code ? `<div class="copy"><pre>${esc(x.code)}</pre><button type="button" class="btn alt cp">Copy</button></div>`
+    : x.list ? `<ul>${x.list.map(i => `<li>${rich(i)}</li>`).join("")}</ul>`
+    : x.url ? `<a class="btn alt" href="${esc(x.url)}"${x.url[0] === "#" ? "" : ' target="_blank" rel="noopener"'}>${esc(x.t)}</a>`
+    : PLACES[x.go]() ? `<a class="btn alt" href="${esc(PLACES[x.go]())}" target="_blank" rel="noopener">${esc(x.t)}</a>` : `<span class="btn alt">${esc(x.t)} (works once your site is on GitHub)</span>`;
+  const ok = FINISHED.has(c.n);
+  return `<details class="task" id="challenge-${c.n}"${open ? " open" : ""}><summary><span class="wk ${ok ? "ree" : "lil"}"><b>${ok ? "✓" : c.n}</b></span><span class="th"><h2>${esc(c.title)}</h2><span>${esc(c.skill)}</span></span><span class="when">${ok ? "Done" : `Week ${c.week}`}<small>About ${c.time} minutes</small></span></summary>
+  <div class="tb"><p class="lead">${rich(c.why)}</p><h3>You need</h3><ul>${c.need.map(i => `<li>${rich(i)}</li>`).join("")}</ul><h3>What to do</h3><ol>${c.steps.map(step).join("")}</li></ol>
+  <div class="ok3"><h3>It worked if</h3><p>${rich(c.works)}</p></div><h3>If you get stuck</h3><ul>${c.stuck.map(i => `<li>${rich(i)}</li>`).join("")}</ul><h3>Show a teacher</h3><p>${rich(c.show)}</p></div></details>`;
+}
+function challenges(n) {
+  const next = n || (TASKS.find(c => !FINISHED.has(c.n)) || {}).n;
+  return `<section class="hero sub"><div class="w"><div class="tx"><h1>Challenges</h1><p class="lead">Seven small jobs that teach you to use GitHub and make your portfolio better.</p><p>${FINISHED.size} of ${TASKS.length} done. Take them in order, because each one builds on the last.</p></div>${EMBLEM}</div></section>
+  <section class="s"><div class="w"><div class="how"><div><h3>How they work</h3><p>Work through the steps on your own, at your own pace. The week is a suggestion. Nothing here is graded.</p></div><div><h3>If you get stuck</h3><p>Try the tips in the challenge first. Then ask a teacher and tell them three things: which step you are on, what you expected, and what happened instead.</p></div><div><h3>When you finish</h3><p>Open the challenges file, change <b>no</b> to <b>yes</b> on that line, and commit. It gets a tick here.</p>${PLACES.done() ? `<a class="btn alt" href="${PLACES.done()}" target="_blank" rel="noopener">Mark one as done</a>` : ""}</div></div>
+  ${TASKS.map(c => task(c, c.n === next)).join("")}</div></section>`;
+}
+function wireChallenges() {
+  document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Copied"; } catch { b.textContent = "Select the text and press Ctrl and C"; } setTimeout(() => { b.textContent = "Copy"; }, 2500); }));
+}
+function route() {
+  const h = location.hash.slice(1) || "home", m = h.match(/^(jonathan|lilly|reece)(?:-w(\d+))?$/), pw = h.match(/^plan(?:-w\d+)?$/), ch = h.match(/^challenges$|^challenge-(\d)$/), page = m ? m[1] : pw ? "plan" : ch ? "challenges" : h === "update" || h === "evidence" ? h : "home";
+  $("nav").innerHTML = [["home", "Home"], ...Object.keys(CLS).map(w => [w, nameOf(w)]), ["evidence", "Evidence"]].map(([k, t]) => `<a href="#${k}"${k === page ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("");
+  $("main").innerHTML = m ? section(page) : page === "update" ? update() : page === "evidence" ? evidence() : page === "plan" ? plan() : page === "challenges" ? challenges(+ch[1] || 0) : home();
+  if (page === "update") wireUpdate();
+  if (ch) wireChallenges();
+  document.querySelectorAll("figure img").forEach(i => i.addEventListener("error", () => { const p = document.createElement("p"); p.className = "miss"; p.textContent = `Picture not found: "${i.dataset.name}". Check the spelling, the capital letters and the ending (.png or .jpg) match the file you uploaded.`; i.replaceWith(p); }));
+  if ($("photo")) $("photo").addEventListener("error", e => { const f = e.target.parentNode; f.textContent = initials().length ? initials() : "?"; f.title = "Photo not found: check the file name in settings.txt"; });
+  document.querySelectorAll("a.file, a.open").forEach(a => a.addEventListener("click", ev => openFile(ev, a)));
+  const t = (m && m[2] || pw || ch && ch[1]) && $(h); if (t) t.scrollIntoView(); else scrollTo(0, 0);
+}
+$("zi").addEventListener("click", () => zoom(view.zoom + .25));
+$("zo").addEventListener("click", () => zoom(view.zoom - .25));
+$("zf").addEventListener("click", () => zoom(1));
+$("vd").addEventListener("click", download);
+addEventListener("resize", () => { if ($("view").open && view.draw) view.draw(); });
+$("vx").addEventListener("click", () => $("view").close());
+$("view").addEventListener("click", e => { if (e.target === $("view")) $("view").close(); });
+(async () => {
+  S = fields(await read("settings.txt"), SET);
+  try { TASKS = JSON.parse(await read("design/challenges.json")); } catch { TASKS = []; }
+  FINISHED = new Set([...(await read("challenges.txt")).matchAll(/^\s*(\d+)\b.*=\s*yes\b/gim)].map(m => +m[1]));
+  if (!S.name && location.protocol === "file:") { $("main").innerHTML = `<div class="w s"><h1>Nearly there</h1><p style="margin-top:14px">This page reads its text files over the web, so it works once it is on GitHub Pages. Follow README.md to put it there.</p></div>`; return; }
+  const weeks = await Promise.all(Array.from({ length: WEEKS }, (_, i) => read(`weeks/week-${num(i + 1)}.txt`).then(t => parseWeek(t, i + 1))));
+  ALL = weeks.flat();
+  document.title = window.FILES ? document.title : `${S.name || "My"} · portfolio`;
+  $("foot").textContent = "Built on the AI Career Launchpad at Barnsley College"; $("sample").hidden = !window.FILES;
+  addEventListener("hashchange", route); route();
+})();
+}
+</script>
+</body>
+</html>

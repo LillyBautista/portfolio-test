@@ -1,0 +1,41 @@
+WEEK 1
+Type after the labels. Leave the labels and the ## lines as they are.
+Anyone can read this file, so keep private details out of it.
+
+Evidence: after each = type a file name from the files folder, or a web link. You do not need them all.
+The first picture also shows large beside your writing.
+The first one is the main piece. Add your own by starting a new line with a dash.
+
+## Jonathan Blackledge
+Title: AI and automation at work: what AI is and how organisations use it to improve
+Duty: 1
+Evidence:
+- Three everyday jobs AI could help with, and one to keep human (document) = 
+Teams only: 
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Lilly Bautista Gutierrez
+Title: What AI is
+Duty: 1, 7, 15
+Evidence:
+- My trained classifier (Teachable Machine link, or the .zip you download) = 
+- My Kestrel bot answering a question (screenshot) = 
+- The classifier getting it wrong (screenshot, no faces) = 
+- Kestrel bot test table, 10 questions (spreadsheet or PDF) = 
+Teams only: 'What AI is' draft and P1 table, with your classifier results
+What I did: 
+What I learned: 
+Proud of this: no
+
+## Reece Tinkler
+Title: Invention or innovation?
+Duty: 1, 13
+Evidence:
+- Stopwatch task: my time, errors and cost (spreadsheet) = 
+- Automate, AI-assist or keep human (document) = 
+Teams only: P1 table and first draft; AI-use note
+What I did: 
+What I learned: 
+Proud of this: no
