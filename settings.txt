@@ -2,7 +2,7 @@ SETTINGS
 Type after the labels. Leave the labels as they are.
 Photo is optional. Put the picture in the images folder and type its file name, for example me.jpg
 
-Name: Your name
+Name: Lilly Bautista
 Photo: 
 Headline: One line about what you do or want to do
 About: Two or three sentences about you: what you did before, and why you are learning AI.
